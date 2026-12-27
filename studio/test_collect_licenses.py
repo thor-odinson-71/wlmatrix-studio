@@ -2,6 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import json
+import hashlib
 import collect_licenses as c
 
 class LicenseInventoryTests(unittest.TestCase):
@@ -68,5 +69,36 @@ class LicenseInventoryTests(unittest.TestCase):
         item=c.entry(self.out,"cargo","unsafe","1",pkg,"MIT",None,["LICENSE"])
         self.assertFalse(item["documents"])
         self.assertTrue(item["review"])
+
+    def test_versioned_supplement_verifies_bytes_and_preserves_other_flags(self):
+        path=self.put(self.base/"license-evidence"/"sample"/"LICENSE","Original MIT")
+        b=path.read_bytes()
+        blob=hashlib.sha1(b"blob "+str(len(b)).encode()+b"\x00"+b).hexdigest()
+        s={"ecosystem":"nuget","name":"Sample","version":"1.0","license":"MIT",
+           "documents":[{"file":"sample/LICENSE","source":"https://example.invalid/LICENSE","blob":blob}],"note":"original"}
+        self.put(self.base/"license-evidence"/"supplements.json",json.dumps([s]))
+        item=c.entry(self.out,"nuget","Sample","1.0",None,"MIT",None)
+        other=c.entry(self.out,"nuget","Sample","2.0",None,"MIT",None)
+        c.apply_supplements(self.base,self.out,[item,other])
+        self.assertEqual(["package source or pack not located"],item["review"])
+        self.assertIn("license text not located in package",other["review"])
+        self.assertEqual(b,(self.out/item["documents"][0]).read_bytes())
+        path.write_text("changed")
+        with self.assertRaises(ValueError):
+            c.apply_supplements(self.base,self.out,[item])
+
+    def test_mpl_source_archive_is_distributed(self):
+        pkg=self.base/"registry"/"src"/"index"/"option-ext-0.2.0"
+        self.put(pkg/"LICENSE","MPL text")
+        archive=self.put(self.base/"registry"/"cache"/"index"/"option-ext-0.2.0.crate","original package archive")
+        meta={"workspace_members":["root"],"resolve":{"root":"root","nodes":[
+            {"id":"root","dependencies":["dep"]},{"id":"dep","dependencies":[]}]},
+            "packages":[{"id":"root"},{"id":"dep","name":"option-ext","version":"0.2.0",
+            "manifest_path":str(pkg/"Cargo.toml"),"license":"MPL-2.0"}]}
+        item=c.cargo_entries(meta,self.out)[0]
+        self.assertEqual([],item["review"])
+        self.assertEqual(archive.read_bytes(),(self.out/item["source_archive"]).read_bytes())
+        archive.unlink()
+        self.assertIn("MPL-covered original source archive unavailable",c.cargo_entries(meta,self.out)[0]["review"])
 
 if __name__=="__main__":unittest.main()

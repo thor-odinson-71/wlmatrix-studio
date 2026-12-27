@@ -6,6 +6,7 @@ Missing metadata or license files are made visible for maintainer review.
 """
 from pathlib import Path
 import json
+import hashlib
 import os
 import re
 import shutil
@@ -128,7 +129,21 @@ def cargo_entries(meta, out):
         source=Path(p["manifest_path"]).parent
         explicit=[p.get("license_file")] if p.get("license_file") else []
         # Cargo's license_file must be package-relative or absolute within source.
-        result.append(entry(out,"cargo",p["name"],p["version"],source,p.get("license"),p.get("repository"),explicit))
+        item=entry(out,"cargo",p["name"],p["version"],source,p.get("license"),p.get("repository"),explicit)
+        if "MPL-" in (p.get("license") or ""):
+            # Include the exact original registry archive to make covered source
+            # available alongside the executable, without applying Studio's MIT.
+            filename=p["name"]+"-"+p["version"]+".crate"
+            archive=source.parents[2]/"cache"/source.parent.name/filename
+            dest=versioned_dir(out,"cargo",p["name"],p["version"])/"source"/filename
+            if archive.is_file():
+                dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(archive,dest)
+                item["source_archive"]=dest.relative_to(out).as_posix()
+                item["source_sha256"]=hashlib.sha256(dest.read_bytes()).hexdigest()
+            else:
+                item["review"].append("MPL-covered original source archive unavailable")
+        result.append(item)
     return result
 
 def nuspec_metadata(directory):
@@ -193,10 +208,62 @@ def nuget_entries(deps, assets, out, rid, sdk_pack_roots=()):
         result.append(item)
     return result
 
+def apply_supplements(root, out, entries):
+    """Version-scoped, explicitly reviewed documents recorded in the source tree."""
+    evidence=root/"license-evidence"
+    supplements=read_json(evidence/"supplements.json")
+    by_key={(p["ecosystem"],p["name"],p["version"]):p for p in supplements}
+    for p in entries:
+        s=by_key.get((p["ecosystem"],p["name"],p["version"]))
+        if s is None: continue
+        if p["license"] and p["license"]!=s["license"]:
+            p["review"].append("supplement declaration differs from resolved metadata")
+            continue
+        dest=versioned_dir(out,p["ecosystem"],p["name"],p["version"])/"upstream"
+        sources=[]
+        for d in s["documents"]:
+            path=(evidence/d["file"]).resolve()
+            if not path.is_relative_to(evidence.resolve()):
+                raise ValueError("Invalid license evidence path")
+            data=path.read_bytes()
+            # Git blob identifier verifies the exact checked-in upstream bytes.
+            sha=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()
+            if sha!=d["blob"]:
+                raise ValueError("Upstream document checksum mismatch: "+d["file"])
+            target=dest/d["file"]
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(data)
+            p["documents"].append(target.relative_to(out).as_posix())
+            sources.append({"document":target.relative_to(out).as_posix(),"source":d["source"],"git_blob":sha})
+        p["supplement_sources"]=sources
+        p["supplement_note"]=s["note"]
+        if not p["license"]: p["license"]=s["license"]
+        # Never clear unrelated review flags, e.g. missing package or invalid paths.
+        p["review"]=[f for f in p["review"] if f not in (
+            "license declaration not found","license text not located in package")]
+
+def rust_toolchain_entry(out):
+    version=subprocess.run(["rustc","--version"],check=True,stdout=subprocess.PIPE,text=True).stdout.split()[1]
+    sysroot=Path(subprocess.run(["rustc","--print","sysroot"],check=True,stdout=subprocess.PIPE,text=True).stdout.strip())
+    name="Rust standard library"
+    dest=versioned_dir(out,"toolchain",name,version)
+    files=[]
+    for base in (sysroot/"share"/"doc"/"rust",sysroot/"share"/"doc"/"rust"/"html"):
+        if not base.is_dir(): continue
+        for path in sorted(base.iterdir()):
+            if path.is_file() and not path.is_symlink() and is_document(path) and 0<path.stat().st_size<=MAX_DOC_BYTES:
+                target=dest/("distribution-"+base.name)/path.name
+                target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(path,target)
+                files.append(target.relative_to(out).as_posix())
+    return {"ecosystem":"toolchain","name":name,"version":version,"license":"MIT OR Apache-2.0",
+            "license_url":None,"repository":"https://github.com/rust-lang/rust",
+            "documents":files,"review":[] if any(license_like(f) for f in files) else ["license text not located in package"]}
+
 def write_inventory(credits, entries, rid):
     entries=sorted(entries,key=lambda p:(p["ecosystem"],p["name"].lower(),p["version"]))
     report={"schema":1,"rid":rid,
-            "scope":"Cargo resolved target graph (including build/dev dependencies conservatively) and self-contained .NET published dependency manifest plus native host pack.",
+            "scope":"Cargo resolved target graph (including build/dev dependencies conservatively) and self-contained .NET published dependency manifest plus native host pack and Rust distribution attribution.",
             "packages":entries}
     out=credits/"third-party-licenses"
     (out/"inventory.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
@@ -211,6 +278,12 @@ def write_inventory(credits, entries, rid):
         if p["documents"]:
             lines.append("Included original documents:")
             lines.extend("- "+f"third-party-licenses/{f}" for f in p["documents"])
+        if p.get("supplement_note"):
+            lines.append("Supplement: "+p["supplement_note"])
+            lines.extend("- Source: "+d["source"]+" ("+d["document"]+")" for d in p["supplement_sources"])
+        if p.get("source_archive"):
+            lines.append("Original covered source, under its own MPL license: third-party-licenses/"+p["source_archive"])
+            lines.append("Source SHA-256: "+p["source_sha256"])
         if p["review"]:lines.extend("- REVIEW: "+f for f in p["review"])
         lines.append("")
     (credits/"THIRD_PARTY_NOTICES.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
@@ -241,4 +314,6 @@ def collect(root, renderer, payload, rid):
         if os.environ.get(env):sdk_pack_roots.append(Path(os.environ[env])/"packs")
     records=cargo_entries(meta,out)+nuget_entries(deps,assets,out,rid,sdk_pack_roots)
     if not records: raise ValueError("Dependency inventory is unexpectedly empty.")
+    records.append(rust_toolchain_entry(out))
+    apply_supplements(root,out,records)
     return write_inventory(credits,records,rid)

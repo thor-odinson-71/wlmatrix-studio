@@ -1,0 +1,320 @@
+[
+  {
+    "ecosystem": "nuget",
+    "name": "Avalonia",
+    "version": "12.1.4",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "avalonia-12.1.4/LICENSE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/licence.md",
+        "blob": "41951805ac6a5cdb91373db7725fbaa9c004d912"
+      },
+      {
+        "file": "avalonia-12.1.4/NOTICE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/NOTICE.md",
+        "blob": "365f5223feb580838ab6521996c4c6ce92d9f7c5"
+      }
+    ],
+    "note": "License and aggregate notices from exact upstream release tag."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Avalonia.Desktop",
+    "version": "12.1.4",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "avalonia-12.1.4/LICENSE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/licence.md",
+        "blob": "41951805ac6a5cdb91373db7725fbaa9c004d912"
+      },
+      {
+        "file": "avalonia-12.1.4/NOTICE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/NOTICE.md",
+        "blob": "365f5223feb580838ab6521996c4c6ce92d9f7c5"
+      }
+    ],
+    "note": "License and aggregate notices from exact upstream release tag."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Avalonia.Fonts.Inter",
+    "version": "12.1.4",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "avalonia-12.1.4/LICENSE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/licence.md",
+        "blob": "41951805ac6a5cdb91373db7725fbaa9c004d912"
+      },
+      {
+        "file": "avalonia-12.1.4/NOTICE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/NOTICE.md",
+        "blob": "365f5223feb580838ab6521996c4c6ce92d9f7c5"
+      },
+      {
+        "file": "inter-3.019/LICENSE.txt",
+        "source": "https://github.com/rsms/inter/blob/0a5106e0b/LICENSE.txt",
+        "blob": "ff80f8c615684e796c37ab5ff82a9b31d7390d6e"
+      }
+    ],
+    "note": "Inter-Regular.ttf at Avalonia tag 12.1.4 reports version 3.019;git-0a5106e0b, copyright 2020 The Inter Project Authors and SIL OFL 1.1. The Inter license is included in addition to Avalonia's MIT license."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Avalonia.FreeDesktop",
+    "version": "12.1.4",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "avalonia-12.1.4/LICENSE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/licence.md",
+        "blob": "41951805ac6a5cdb91373db7725fbaa9c004d912"
+      },
+      {
+        "file": "avalonia-12.1.4/NOTICE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/NOTICE.md",
+        "blob": "365f5223feb580838ab6521996c4c6ce92d9f7c5"
+      }
+    ],
+    "note": "License and aggregate notices from exact upstream release tag."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Avalonia.FreeDesktop.AtSpi",
+    "version": "12.1.4",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "avalonia-12.1.4/LICENSE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/licence.md",
+        "blob": "41951805ac6a5cdb91373db7725fbaa9c004d912"
+      },
+      {
+        "file": "avalonia-12.1.4/NOTICE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/NOTICE.md",
+        "blob": "365f5223feb580838ab6521996c4c6ce92d9f7c5"
+      }
+    ],
+    "note": "License and aggregate notices from exact upstream release tag."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Avalonia.HarfBuzz",
+    "version": "12.1.4",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "avalonia-12.1.4/LICENSE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/licence.md",
+        "blob": "41951805ac6a5cdb91373db7725fbaa9c004d912"
+      },
+      {
+        "file": "avalonia-12.1.4/NOTICE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/NOTICE.md",
+        "blob": "365f5223feb580838ab6521996c4c6ce92d9f7c5"
+      }
+    ],
+    "note": "License and aggregate notices from exact upstream release tag."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Avalonia.Native",
+    "version": "12.1.4",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "avalonia-12.1.4/LICENSE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/licence.md",
+        "blob": "41951805ac6a5cdb91373db7725fbaa9c004d912"
+      },
+      {
+        "file": "avalonia-12.1.4/NOTICE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/NOTICE.md",
+        "blob": "365f5223feb580838ab6521996c4c6ce92d9f7c5"
+      }
+    ],
+    "note": "License and aggregate notices from exact upstream release tag."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Avalonia.Remote.Protocol",
+    "version": "12.1.4",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "avalonia-12.1.4/LICENSE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/licence.md",
+        "blob": "41951805ac6a5cdb91373db7725fbaa9c004d912"
+      },
+      {
+        "file": "avalonia-12.1.4/NOTICE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/NOTICE.md",
+        "blob": "365f5223feb580838ab6521996c4c6ce92d9f7c5"
+      }
+    ],
+    "note": "License and aggregate notices from exact upstream release tag."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Avalonia.Skia",
+    "version": "12.1.4",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "avalonia-12.1.4/LICENSE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/licence.md",
+        "blob": "41951805ac6a5cdb91373db7725fbaa9c004d912"
+      },
+      {
+        "file": "avalonia-12.1.4/NOTICE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/NOTICE.md",
+        "blob": "365f5223feb580838ab6521996c4c6ce92d9f7c5"
+      }
+    ],
+    "note": "License and aggregate notices from exact upstream release tag."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Avalonia.Themes.Fluent",
+    "version": "12.1.4",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "avalonia-12.1.4/LICENSE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/licence.md",
+        "blob": "41951805ac6a5cdb91373db7725fbaa9c004d912"
+      },
+      {
+        "file": "avalonia-12.1.4/NOTICE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/NOTICE.md",
+        "blob": "365f5223feb580838ab6521996c4c6ce92d9f7c5"
+      }
+    ],
+    "note": "License and aggregate notices from exact upstream release tag."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Avalonia.Win32",
+    "version": "12.1.4",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "avalonia-12.1.4/LICENSE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/licence.md",
+        "blob": "41951805ac6a5cdb91373db7725fbaa9c004d912"
+      },
+      {
+        "file": "avalonia-12.1.4/NOTICE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/NOTICE.md",
+        "blob": "365f5223feb580838ab6521996c4c6ce92d9f7c5"
+      }
+    ],
+    "note": "License and aggregate notices from exact upstream release tag."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Avalonia.X11",
+    "version": "12.1.4",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "avalonia-12.1.4/LICENSE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/licence.md",
+        "blob": "41951805ac6a5cdb91373db7725fbaa9c004d912"
+      },
+      {
+        "file": "avalonia-12.1.4/NOTICE.md",
+        "source": "https://github.com/AvaloniaUI/Avalonia/blob/12.1.4/NOTICE.md",
+        "blob": "365f5223feb580838ab6521996c4c6ce92d9f7c5"
+      }
+    ],
+    "note": "License and aggregate notices from exact upstream release tag."
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "drm-fourcc",
+    "version": "2.2.0",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "drm-fourcc-2.2.0/LICENSE",
+        "source": "https://github.com/dzfranklin/drm-fourcc-rs/blob/bb1b81f184650e1418e1dce512e34071675206d7/LICENSE",
+        "blob": "31aa79387f27e730e33d871925e152e35e428031"
+      }
+    ],
+    "note": "The crate declares MIT and names Daniel Franklin in Cargo.toml. The upstream repository added the MIT license text in 2023, after publishing 2.2.0; this is that later upstream license text, not a document from the 2.2.0 crate."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "MicroCom.Runtime",
+    "version": "0.11.6",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "microcom-0.11.6/LICENSE",
+        "source": "https://github.com/kekekeks/MicroCom/blob/4b8a38f773c109bad558ee3713d9f16d80776e42/LICENSE",
+        "blob": "6bcf96f0b4029b873c3d9b55d4c1117bbd157e28"
+      }
+    ],
+    "note": "The MIT license was introduced in upstream history in 2021 and that license file was unchanged at review time. Package declares MIT."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Tmds.DBus.Protocol",
+    "version": "0.94.1",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "tdbus-0.94.1/COPYING",
+        "source": "https://github.com/tmds/Tmds.DBus/blob/6c31dfeb00f0f9453ff22de9112b93aeea73cb20/COPYING",
+        "blob": "d1060c2f634ad623ba500dff09ac3044c9747c82"
+      }
+    ],
+    "note": "Original COPYING from upstream history (2016), unchanged at review time; package declares MIT."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Microsoft.NETCore.App.Host.linux-x64",
+    "version": "10.0.15",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "dotnet-runtime-10.0.15/LICENSE.TXT",
+        "source": "https://github.com/dotnet/runtime/blob/v10.0.15/LICENSE.TXT",
+        "blob": "984713a49622a96da110443c15477613bc12656b"
+      },
+      {
+        "file": "dotnet-runtime-10.0.15/THIRD-PARTY-NOTICES.TXT",
+        "source": "https://github.com/dotnet/runtime/blob/v10.0.15/THIRD-PARTY-NOTICES.TXT",
+        "blob": "1e194f3b353a4fa1b369e843975a1e94ba90addc"
+      }
+    ],
+    "note": "Native host pack, upstream .NET Runtime exact v10.0.15 release."
+  },
+  {
+    "ecosystem": "toolchain",
+    "name": "Rust standard library",
+    "version": "1.101.0",
+    "license": "MIT OR Apache-2.0",
+    "documents": [
+      {
+        "file": "rust-1.101.0/LICENSE-MIT",
+        "source": "https://github.com/rust-lang/rust/blob/1.101.0/LICENSE-MIT",
+        "blob": "a2070c4be7acd5316f8d0357ca3c12419a2f3c62"
+      },
+      {
+        "file": "rust-1.101.0/LICENSE-APACHE",
+        "source": "https://github.com/rust-lang/rust/blob/1.101.0/LICENSE-APACHE",
+        "blob": "1b5ec8b78e237b5c3b3d812a7c0a6589d0f7161d"
+      },
+      {
+        "file": "rust-1.101.0/COPYRIGHT",
+        "source": "https://github.com/rust-lang/rust/blob/1.101.0/COPYRIGHT",
+        "blob": "4dad74f234eaaaa3c311ca031216e16fc9c4e940"
+      }
+    ],
+    "note": "Rust toolchain source release matching rustc version."
+  }
+]

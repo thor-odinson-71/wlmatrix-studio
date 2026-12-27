@@ -29,9 +29,11 @@ jobs:
             libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev \
             libxi-dev libxrandr-dev libfontconfig1-dev
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.101.0'
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.405'
       - name: Rust tests
         run: cargo test --locked --target-dir target/ms06
       - name: Studio build
@@ -53,3 +55,6 @@ jobs:
           name: wlmatrix-studio-linux-x64
           path: release/
           if-no-files-found: error
+      - name: Require complete dependency evidence for release acceptance
+        run: |
+          python3 -c 'import json; d=json.load(open("release/THIRD_PARTY_INVENTORY.json")); gaps=[p["name"] for p in d["packages"] if p["review"]]; assert not gaps, gaps'

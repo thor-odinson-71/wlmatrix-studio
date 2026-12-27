@@ -108,3 +108,5 @@ build dependencies and marks missing evidence for manual review. GitHub Actions
 also exposes the notice and JSON inventory next to the binary archive.
 Review all reported gaps and the applicable redistribution requirements before
 publishing a release; automated collection is not a license compliance approval.
+
+The first release is built with Rust 1.101.0 and .NET SDK 10.0.405. Version-specific upstream evidence is checked into `license-evidence/` with exact Git blob hashes and provenance, and copied only for matching versions. When updating dependencies or toolchains, review the new inventory and update that evidence before releasing. The MPL-covered registry source archive is included unchanged under its own license. A successful CI release candidate requires no unresolved inventory flags; this is a technical evidence check, not a legal certification.
