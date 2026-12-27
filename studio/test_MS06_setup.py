@@ -279,8 +279,9 @@ class InstallerTests(unittest.TestCase):
                 return real_run(args,**kw)
             return subprocess.CompletedProcess(args,0,"","")
         out = self.root/"release.tar.gz"
-        with patch.object(s.shutil,"which",return_value="/fake"), patch.object(s,"run",side_effect=build):
+        with patch.object(s.shutil,"which",return_value="/fake"), patch.object(s,"run",side_effect=build), patch("collect_licenses.collect") as audit:
             s.bundle(root,renderer,out)
+            audit.assert_called_once()
         self.assertEqual(b"untouched",old.read_bytes())
         extract = self.root/"extracted"
         with tarfile.open(out,"r:gz") as archive:

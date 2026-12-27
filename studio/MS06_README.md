@@ -86,7 +86,7 @@ option.
 ## Maintainer release build
 
 ```bash
-python3 -m unittest discover -s studio -p 'test_MS06_setup.py' -v
+python3 -m unittest discover -s studio -p 'test_*.py' -v
 python3 studio/MS06_setup.py build-bundle --renderer-dir . \
   --output MatrixStudio-linux-x64.tar.gz
 sha256sum MatrixStudio-linux-x64.tar.gz > SHA256SUMS
@@ -97,3 +97,14 @@ The installer tests use a temporary home and simulated systemd; live GNOME,
 multi-monitor, tray, preview, installation and uninstall tests are required
 before marking a release production-ready. Review redistributed dependency
 licenses and notices as part of release acceptance.
+
+### Third-party attribution
+
+Each newly built binary bundle includes `payload/credits/THIRD_PARTY_NOTICES.md`,
+`payload/credits/third-party-licenses/inventory.json` and the original license
+and notice documents collected from the resolved Cargo dependency graph and
+published .NET dependencies. The inventory includes conservative additional
+build dependencies and marks missing evidence for manual review. GitHub Actions
+also exposes the notice and JSON inventory next to the binary archive.
+Review all reported gaps and the applicable redistribution requirements before
+publishing a release; automated collection is not a license compliance approval.

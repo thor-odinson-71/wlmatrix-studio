@@ -434,6 +434,13 @@ def build_payload(root, renderer, payload):
     (payload / "install-data").mkdir()
     shutil.copy2(daemon, payload / "install-data/wl-screensaver")
     shutil.copy2(renderer / "dist/config.toml", payload / "install-data/config.toml")
+    # License evidence belongs inside the verified payload, not in a separate
+    # untracked archive. Import only when building; binary install needs no SDK.
+    from collect_licenses import collect
+    try:
+        collect(root, renderer, payload, rid())
+    except Exception as e:
+        raise SetupError(f"Third-party license inventory failed: {e}") from e
     manifest = {"schema": SCHEMA, "rid": rid(), "renderer_version": version, "files": payload_files(payload)}
     atomic_file(payload / "manifest.json", (json.dumps(manifest, indent=2) + "\n").encode())
     verify_payload(payload)

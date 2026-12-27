@@ -38,13 +38,15 @@ jobs:
         run: dotnet build studio/MatrixStudio.slnx -c Release -warnaserror
       - name: Studio tests
         run: dotnet test studio/MatrixStudio.slnx -c Release --no-build
-      - name: Installer tests
-        run: python3 -m unittest discover -s studio -p 'test_MS06_setup.py' -v
+      - name: Installer and license inventory tests
+        run: python3 -m unittest discover -s studio -p 'test_*.py' -v
       - name: Build self-contained Linux release candidate
         run: |
           mkdir -p release
           python3 studio/MS06_setup.py build-bundle --renderer-dir . --output release/MatrixStudio-linux-x64.tar.gz
           (cd release && sha256sum MatrixStudio-linux-x64.tar.gz > SHA256SUMS)
+          tar -xOf release/MatrixStudio-linux-x64.tar.gz payload/credits/third-party-licenses/inventory.json > release/THIRD_PARTY_INVENTORY.json
+          tar -xOf release/MatrixStudio-linux-x64.tar.gz payload/credits/THIRD_PARTY_NOTICES.md > release/THIRD_PARTY_NOTICES.md
       - name: Upload release candidate
         uses: actions/upload-artifact@v7
         with:
