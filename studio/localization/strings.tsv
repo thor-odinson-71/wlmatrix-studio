@@ -1,0 +1,301 @@
+Deutsch	English	Español
+Vollbildvorschau	Fullscreen preview	Vista previa a pantalla completa
+Speichern	Save	Guardar
+Live-Vorschau	Live preview	Vista previa en directo
+Echter Renderer · Änderungen am Entwurf werden automatisch übernommen. Zeichengröße in Pixeln; im Vollbild sind entsprechend mehr Zeichen sichtbar.	Actual renderer · Draft changes are applied automatically. Character size is in pixels; more characters are visible at fullscreen size.	Renderizador real · Los cambios del borrador se aplican automáticamente. El tamaño de los caracteres se mide en píxeles; en pantalla completa se ven más caracteres.
+Allgemein	General	General
+Aktivierung nach	Activate after	Activar después de
+Sekunden	Seconds	Segundos
+Monitormodus	Monitor mode	Modo de monitor
+Alle erkannten Monitore werden standardmäßig gleichzeitig abgedeckt.	All detected monitors are covered simultaneously by default.	De forma predeterminada se cubren todos los monitores detectados a la vez.
+Jetzt starten	Start now	Iniciar ahora
+Darstellung	Appearance	Apariencia
+Farbschema	Colour scheme	Esquema de color
+#RRGGBB oder #Kopf/#Spur	#RRGGBB or #head/#trail	#RRGGBB o #cabeza/#estela
+Zeichensatz	Character set	Juego de caracteres
+Eigene Zeichen, z. B. 01	Custom characters, e.g. 01	Caracteres personalizados, p. ej. 01
+Schriftdatei (optional)	Font file (optional)	Archivo de fuente (opcional)
+Automatische Schriftauswahl	Automatic font selection	Selección automática de fuente
+Öffnen…	Open…	Abrir…
+Animation	Animation	Animación
+Bildrate (FPS)	Frame rate (FPS)	Frecuencia de fotogramas (FPS)
+Zeichengröße (px)	Character size (px)	Tamaño de carácter (px)
+Fallgeschwindigkeit (Zeilen pro Sekunde)	Fall speed (rows per second)	Velocidad de caída (filas por segundo)
+Minimum	Minimum	Mínimo
+Maximum	Maximum	Máximo
+Tiefenebenen (1–4)	Depth layers (1–4)	Capas de profundidad (1–4)
+Additives Glühen (Bloom)	Additive glow (bloom)	Resplandor aditivo (bloom)
+Höhere Bildraten, mehr Ebenen und Bloom benötigen mehr CPU-Leistung.	Higher frame rates, more layers and bloom require more CPU power.	Una mayor frecuencia, más capas y el resplandor requieren más potencia de CPU.
+Operator View	Operator view	Vista de operador
+Bild oder Text im Zeichenregen sichtbar machen.	Reveal an image or text in the character rain.	Mostrar una imagen o texto en la lluvia de caracteres.
+Bildmaske (PNG, optional)	Image mask (PNG, optional)	Máscara de imagen (PNG, opcional)
+Keine Bildmaske	No image mask	Sin máscara de imagen
+Maskentext (optional)	Mask text (optional)	Texto de máscara (opcional)
+Eigener Text	Custom text	Texto personalizado
+Wenn ein Bild gewählt ist, hat es Vorrang vor dem Text.	If an image is selected, it takes precedence over text.	Si se selecciona una imagen, tiene prioridad sobre el texto.
+Intensität (0–1)	Intensity (0–1)	Intensidad (0–1)
+Kontrast (0–1)	Contrast (0–1)	Contraste (0–1)
+Profile	Profiles	Perfiles
+Profil auswählen	Select profile	Seleccionar perfil
+In Entwurf laden	Load into draft	Cargar en el borrador
+Profilname	Profile name	Nombre del perfil
+Name für neues Profil / Kopie	Name for new profile / copy	Nombre del nuevo perfil o copia
+Entwurf als neues Profil	Save draft as new profile	Guardar borrador como perfil nuevo
+Duplizieren	Duplicate	Duplicar
+Umbenennen	Rename	Renombrar
+Profil aktualisieren	Update profile	Actualizar perfil
+Löschen	Delete	Eliminar
+Profile neu laden	Reload profiles	Recargar perfiles
+Konfiguration	Configuration	Configuración
+Neu laden / verwerfen	Reload / discard	Recargar / descartar
+Werkseinstellungen	Factory defaults	Valores predeterminados
+Werkseinstellungen werden zunächst nur als Entwurf übernommen.	Factory defaults are initially applied only to the draft.	Los valores predeterminados se aplican inicialmente solo al borrador.
+Letzte Renderer-Ausgabe	Latest renderer output	Última salida del renderizador
+Vorschau beenden	Stop preview / screensaver	Detener vista previa / salvapantallas
+Screensaver-Dienst	Screensaver service	Servicio del salvapantallas
+Aktualisieren	Refresh	Actualizar
+Hintergrunddienst	Background service	Servicio en segundo plano
+Autostart bei Anmeldung	Start at login	Iniciar al iniciar sesión
+Dienst starten	Start service	Iniciar servicio
+Dienst stoppen	Stop service	Detener servicio
+Neu starten	Restart	Reiniciar
+Dienst stoppen deaktiviert die automatische Aktivierung nur bis zum nächsten Dienststart. Autostart ändern startet oder stoppt den Dienst nicht.	Stopping the service disables automatic activation until the service is started again. Changing autostart does not start or stop the service.	Detener el servicio desactiva la activación automática hasta que se vuelva a iniciar. Cambiar el inicio automático no inicia ni detiene el servicio.
+Tray-Symbol anzeigen	Show tray icon	Mostrar icono de la bandeja
+Studio bei der Anmeldung starten	Start Studio at login	Iniciar Studio al iniciar sesión
+Studio vollständig beenden	Quit Studio completely	Cerrar Studio por completo
+Originalprojekt	Original project	Proyecto original
+Copyright (c) 2026 Asaf Saar · MIT-Lizenz	Copyright (c) 2026 Asaf Saar · MIT License	Copyright (c) 2026 Asaf Saar · Licencia MIT
+Matrix Screensaver Studio und die Mehrmonitor-Erweiterung sind unabhängige Erweiterungen des ursprünglichen Projekts.	Matrix Screensaver Studio and multi-monitor support are independent extensions of the original project.	Matrix Screensaver Studio y la compatibilidad con varios monitores son extensiones independientes del proyecto original.
+Originalprojekt auf GitHub	Original project on GitHub	Proyecto original en GitHub
+MIT-Lizenz anzeigen	View MIT License	Ver licencia MIT
+Sprache	Language	Idioma
+Die neue Sprache wird nach dem vollständigen Beenden und erneuten Starten von Studio verwendet.	The new language takes effect after quitting Studio completely and starting it again.	El nuevo idioma se aplicará después de cerrar Studio por completo y volver a iniciarlo.
+Sprache gespeichert. Bitte Studio vollständig beenden und neu starten.	Language saved. Please quit Studio completely and start it again.	Idioma guardado. Cierre Studio por completo y vuelva a iniciarlo.
+Sprache konnte nicht gespeichert werden: 	Could not save language: 	No se pudo guardar el idioma: 
+Ungültige Studio-Sprache.	Invalid Studio language.	Idioma de Studio no válido.
+Bildmaske auswählen	Select image mask	Seleccionar máscara de imagen
+PNG-Bild	PNG image	Imagen PNG
+Bitte eine lokal verfügbare Bilddatei auswählen.	Please select a locally available image file.	Seleccione un archivo de imagen disponible localmente.
+Dateiauswahl fehlgeschlagen: 	File selection failed: 	Error al seleccionar el archivo: 
+Schriftdatei auswählen	Select font file	Seleccionar archivo de fuente
+Schriftdatei	Font file	Archivo de fuente
+Bitte eine lokal verfügbare Schriftdatei auswählen.	Please select a locally available font file.	Seleccione un archivo de fuente disponible localmente.
+Abbrechen	Cancel	Cancelar
+Entwurf ersetzen	Replace draft	Reemplazar borrador
+Der bisherige Entwurf wird durch „{0}“ ersetzt. Die aktive Konfiguration bleibt unverändert.	The current draft will be replaced by “{0}”. The active configuration remains unchanged.	El borrador actual se sustituirá por «{0}». La configuración activa no cambiará.
+Profil laden	Load profile	Cargar perfil
+Profil laden fehlgeschlagen: 	Loading profile failed: 	Error al cargar el perfil: 
+Die gespeicherten Werte von „{0}“ werden durch den aktuellen Entwurf ersetzt.	The saved values of “{0}” will be replaced by the current draft.	Los valores guardados de «{0}» se sustituirán por los del borrador actual.
+Profil aktualisieren fehlgeschlagen: 	Updating profile failed: 	Error al actualizar el perfil: 
+Profil löschen	Delete profile	Eliminar perfil
+„{0}“ dauerhaft aus der Profilliste entfernen?	Permanently remove “{0}” from the profile list?	¿Eliminar «{0}» permanentemente de la lista de perfiles?
+Profil löschen fehlgeschlagen: 	Deleting profile failed: 	Error al eliminar el perfil: 
+Nicht gespeicherte Änderungen	Unsaved changes	Cambios sin guardar
+Weiter bearbeiten	Keep editing	Seguir editando
+Entwurf verwerfen	Discard draft	Descartar borrador
+Deine Änderungen sind noch nicht gespeichert. Möchtest du sie verwerfen?	Your changes have not been saved. Do you want to discard them?	Los cambios todavía no se han guardado. ¿Desea descartarlos?
+Schließdialog fehlgeschlagen: 	Close dialog failed: 	Error en el diálogo de cierre: 
+Bitte den offenen Entwurf zuerst speichern oder verwerfen.	Please save or discard the current draft first.	Guarde o descarte primero el borrador actual.
+Das Profil existiert nicht mehr. Bitte Profile neu laden.	The profile no longer exists. Please reload profiles.	El perfil ya no existe. Recargue los perfiles.
+Konfigurationsdatei stimmt nicht überein.	Configuration file does not match.	El archivo de configuración no coincide.
+Die Konfiguration wurde außerhalb von Studio geändert. Bitte neu laden.	The configuration was changed outside Studio. Please reload.	La configuración se modificó fuera de Studio. Vuelva a cargarla.
+Die Konfiguration ist ein symbolischer Link. Bitte die Zieldatei direkt bearbeiten.	The configuration is a symbolic link. Please edit the target file directly.	La configuración es un enlace simbólico. Edite directamente el archivo de destino.
+Die Konfiguration wurde zwischenzeitlich geändert. Bitte neu laden.	The configuration was changed in the meantime. Please reload.	La configuración se modificó entretanto. Vuelva a cargarla.
+Zeile {0}: Ungültige Aktivierungszeit; Standard wird angezeigt.	Line {0}: Invalid activation delay; the default is shown.	Línea {0}: Tiempo de activación no válido; se muestra el valor predeterminado.
+Zeile {0}: Ungültiger Wert für {1}; letzter gültiger Wert wird angezeigt.	Line {0}: Invalid value for {1}; the last valid value is shown.	Línea {0}: Valor no válido para {1}; se muestra el último valor válido.
+ Bitte vor dem Speichern korrigieren.	 Please correct before saving.	 Corrija el valor antes de guardar.
+systemctl meldet Exitcode {0}.	systemctl reported exit code {0}.	systemctl devolvió el código de salida {0}.
+systemctl lieferte keinen vollständigen Dienststatus.	systemctl did not return a complete service status.	systemctl no devolvió un estado completo del servicio.
+systemctl konnte nicht gestartet werden.	systemctl could not be started.	No se pudo iniciar systemctl.
+systemctl antwortet nicht innerhalb von 15 Sekunden. Ein bereits übermittelter Dienstauftrag kann noch laufen.	systemctl did not respond within 15 seconds. A submitted service operation may still be running.	systemctl no respondió en 15 segundos. Una operación de servicio ya enviada puede seguir ejecutándose.
+Unbekanntes Vorschauformat. wlmatrix MS04 wird benötigt.	Unknown preview format. wlmatrix MS04 is required.	Formato de vista previa desconocido. Se requiere wlmatrix MS04.
+Falsche Framegröße.	Incorrect frame size.	Tamaño de fotograma incorrecto.
+wlmatrix wurde nicht gefunden.	wlmatrix was not found.	No se encontró wlmatrix.
+wlmatrix konnte nicht gestartet werden.	wlmatrix could not be started.	No se pudo iniciar wlmatrix.
+Der Renderer hat den Datenstrom beendet.	The renderer ended the data stream.	El renderizador finalizó el flujo de datos.
+Live-Vorschau beendet. Prüfe wlmatrix MS04. 	Live preview stopped. Check wlmatrix MS04. 	Vista previa en directo finalizada. Compruebe wlmatrix MS04. 
+Der Renderer liefert keine Vorschau innerhalb von 15 Sekunden.	The renderer did not deliver a preview within 15 seconds.	El renderizador no proporcionó una vista previa en 15 segundos.
+ (Vorgabe)	 (preset)	 (preajuste)
+Unbekanntes Profilformat.	Unknown profile format.	Formato de perfil desconocido.
+Profildatei ist ungültig. Sie wurde nicht verändert.	The profile file is invalid. It was not modified.	El archivo de perfiles no es válido. No se modificó.
+Profilname: 1–80 Zeichen, keine Steuerzeichen.	Profile name: 1–80 characters, no control characters.	Nombre del perfil: 1–80 caracteres, sin caracteres de control.
+Ungültiges Profil oder doppelter Profilname.	Invalid profile or duplicate profile name.	Perfil no válido o nombre de perfil duplicado.
+Profil nicht gefunden.	Profile not found.	No se encontró el perfil.
+Nur eigene Profile können geändert oder gelöscht werden.	Only custom profiles can be edited or deleted.	Solo se pueden modificar o eliminar los perfiles personalizados.
+Profile wurden außerhalb von Studio geändert. Bitte Profile neu laden.	Profiles were changed outside Studio. Please reload profiles.	Los perfiles se modificaron fuera de Studio. Recargue los perfiles.
+Profildatei ist ein symbolischer Link.	The profile file is a symbolic link.	El archivo de perfiles es un enlace simbólico.
+Profile wurden zwischenzeitlich geändert. Bitte Profile neu laden.	Profiles were changed in the meantime. Please reload profiles.	Los perfiles se modificaron entretanto. Recargue los perfiles.
+Aktivierungszeit: 1–86.400 Sekunden, höchstens drei Nachkommastellen.	Activation delay: 1–86,400 seconds, at most three decimal places.	Tiempo de activación: 1–86.400 segundos, como máximo tres decimales.
+Bitte einen gültigen Monitormodus auswählen.	Please select a valid monitor mode.	Seleccione un modo de monitor válido.
+Bildrate: 1–240 FPS.	Frame rate: 1–240 FPS.	Frecuencia de fotogramas: 1–240 FPS.
+Zeichengröße: 4–256 Pixel.	Character size: 4–256 pixels.	Tamaño de carácter: 4–256 píxeles.
+Fallgeschwindigkeit: 0,5–1.000, Maximum darf nicht kleiner als Minimum sein.	Fall speed: 0.5–1,000; maximum must not be less than minimum.	Velocidad de caída: 0,5–1.000; el máximo no puede ser menor que el mínimo.
+Tiefenebenen: 1–4.	Depth layers: 1–4.	Capas de profundidad: 1–4.
+Farbe: Palette, #RRGGBB oder #RRGGBB/#RRGGBB (Kopf/Spur).	Colour: palette, #RRGGBB or #RRGGBB/#RRGGBB (head/trail).	Color: paleta, #RRGGBB o #RRGGBB/#RRGGBB (cabeza/estela).
+Der Zeichensatz muss 1–256 Zeichen enthalten.	The character set must contain 1–256 characters.	El juego de caracteres debe contener entre 1 y 256 caracteres.
+Bildmaske	Image mask	Máscara de imagen
+Maskentext	Mask text	Texto de máscara
+Maskenintensität und -kontrast: 0–1.	Mask intensity and contrast: 0–1.	Intensidad y contraste de máscara: 0–1.
+{0}: Anführungszeichen und Steuerzeichen werden vom Renderer nicht unterstützt.	{0}: Quotation marks and control characters are not supported by the renderer.	{0}: El renderizador no admite comillas ni caracteres de control.
+{0}: Bitte eine gültige Zahl eingeben.	{0}: Please enter a valid number.	{0}: Introduzca un número válido.
+{0}: Bitte eine ganze Zahl eingeben.	{0}: Please enter an integer.	{0}: Introduzca un número entero.
+Unbekanntes Format der Studio-Einstellungen.	Unknown Studio settings format.	Formato de ajustes de Studio desconocido.
+Studio-Einstellungen sind ungültig.	Studio settings are invalid.	Los ajustes de Studio no son válidos.
+Studio-Einstellungen wurden zwischenzeitlich geändert. Bitte Studio neu öffnen.	Studio settings were changed in the meantime. Please reopen Studio.	Los ajustes de Studio se modificaron entretanto. Vuelva a abrir Studio.
+Studio-Einstellungen sind ein symbolischer Link.	Studio settings are a symbolic link.	Los ajustes de Studio son un enlace simbólico.
+Studio-Einstellungen wurden zwischenzeitlich geändert.	Studio settings were changed in the meantime.	Los ajustes de Studio se modificaron entretanto.
+Der sofortige Start ist für Ubuntu vorgesehen.	Immediate start is intended for Ubuntu.	El inicio inmediato está previsto para Ubuntu.
+Bitte zuerst den MS05.2-Idle-Daemon installieren. Der Sofortstart ist sonst nicht gegen Doppelstarts geschützt.	Please install the MS05.2 idle daemon first. Immediate start otherwise lacks protection against duplicate launches.	Instale primero el servicio de inactividad MS05.2. De lo contrario, el inicio inmediato no está protegido contra arranques duplicados.
+wlmatrix wurde nicht in ~/.local/bin oder PATH gefunden.	wlmatrix was not found in ~/.local/bin or PATH.	No se encontró wlmatrix en ~/.local/bin ni en PATH.
+Der Launcherpfad enthält für den Desktop-Autostart nicht unterstützte Zeichen.	The launcher path contains characters unsupported by desktop autostart.	La ruta del lanzador contiene caracteres no admitidos por el inicio automático del escritorio.
+Autostart-Datei ist ein symbolischer Link.	The autostart file is a symbolic link.	El archivo de inicio automático es un enlace simbólico.
+Eine fremde Autostart-Datei existiert bereits; Studio ändert sie nicht.	An unrelated autostart file already exists; Studio will not modify it.	Ya existe un archivo de inicio automático ajeno; Studio no lo modificará.
+Die verwaltete Autostart-Datei wurde extern geändert.	The managed autostart file was changed externally.	El archivo de inicio automático administrado se modificó externamente.
+Bitte zuerst den Studio-Launcher installieren.	Please install the Studio launcher first.	Instale primero el lanzador de Studio.
+Die Autostart-Datei wurde zwischenzeitlich geändert.	The autostart file was changed in the meantime.	El archivo de inicio automático se modificó entretanto.
+Dienststatus	Service status	Estado del servicio
+Profil aktivieren	Activate profile	Activar perfil
+Aktive Konfiguration auswählen	Select active configuration	Seleccionar configuración activa
+Studio-Autostart aktivieren	Enable Studio autostart	Activar inicio automático de Studio
+Tray-Symbol ausblenden	Hide tray icon	Ocultar icono de la bandeja
+Dienst neu starten	Restart service	Reiniciar servicio
+Autostart aktivieren	Enable autostart	Activar inicio automático
+Matrix Studio öffnen	Open Matrix Studio	Abrir Matrix Studio
+Studio beenden	Quit Studio	Cerrar Studio
+Das Dienstpanel wurde nicht gefunden.	The service panel was not found.	No se encontró el panel de servicio.
+Tray-Symbol nicht verfügbar: 	Tray icon unavailable: 	Icono de bandeja no disponible: 
+Tray-Aktion fehlgeschlagen: 	Tray action failed: 	Error en la acción de la bandeja: 
+Dienst: 	Service: 	Servicio: 
+ · Autostart: 	 · Autostart: 	 · Inicio automático: 
+Studio-Autostart deaktivieren	Disable Studio autostart	Desactivar inicio automático de Studio
+Entwurf zuerst speichern oder verwerfen	Save or discard the draft first	Guarde o descarte primero el borrador
+Profilwechsel derzeit nicht verfügbar	Profile switching is currently unavailable	El cambio de perfil no está disponible en este momento
+Auswahl gilt ab dem nächsten Start	Selection takes effect on the next launch	La selección se aplica en el próximo inicio
+Die Studio-Einstellungen wurden nicht gefunden.	The Studio settings were not found.	No se encontraron los ajustes de Studio.
+Studio-Aktivierung: 	Studio activation: 	Activación de Studio: 
+GitHub konnte nicht geöffnet werden: 	Could not open GitHub: 	No se pudo abrir GitHub: 
+wlmatrix – MIT-Lizenz von Asaf Saar	wlmatrix – MIT License by Asaf Saar	wlmatrix – Licencia MIT de Asaf Saar
+Lizenz konnte nicht angezeigt werden: 	Could not display the licence: 	No se pudo mostrar la licencia: 
+Studio-Einstellungen konnten nicht gelesen werden: 	Could not read Studio settings: 	No se pudieron leer los ajustes de Studio: 
+Tray nicht verfügbar – Studio bleibt ein Fensterprogramm.	Tray unavailable – Studio remains a windowed application.	Bandeja no disponible; Studio funciona como aplicación de ventana.
+Schließen oder Minimieren legt Studio ins Tray.	Closing or minimising sends Studio to the tray.	Al cerrar o minimizar, Studio pasa a la bandeja.
+Tray ausgeblendet. Schließen beendet Studio.	Tray hidden. Closing the window quits Studio.	Bandeja oculta. Al cerrar la ventana, Studio se cierra.
+Autostart konnte nicht ermittelt werden.	Autostart status could not be determined.	No se pudo determinar el estado del inicio automático.
+Eigenständigen Studio-Launcher zuerst installieren.	Install the standalone Studio launcher first.	Instale primero el lanzador independiente de Studio.
+Studio startet bei der Anmeldung im Tray.	Studio starts in the tray at login.	Studio se inicia en la bandeja al iniciar sesión.
+Studio startet bei der Anmeldung als Fenster.	Studio starts as a window at login.	Studio se inicia como ventana al iniciar sesión.
+Studio startet nicht automatisch. Der Idle-Dienst ist davon unabhängig.	Studio does not start automatically. The idle service is independent.	Studio no se inicia automáticamente. El servicio de inactividad es independiente.
+Tray-Symbol aktiviert.	Tray icon enabled.	Icono de bandeja activado.
+Tray-Symbol ausgeblendet.	Tray icon hidden.	Icono de bandeja oculto.
+Tray-Einstellung fehlgeschlagen: 	Tray setting failed: 	Error al configurar la bandeja: 
+Studio-Autostart aktiviert.	Studio autostart enabled.	Inicio automático de Studio activado.
+Studio-Autostart deaktiviert.	Studio autostart disabled.	Inicio automático de Studio desactivado.
+Studio-Autostart fehlgeschlagen: 	Studio autostart failed: 	Error de inicio automático de Studio: 
+Autostart: 	Autostart: 	Inicio automático: 
+Live-Vorschau ausgeschaltet.	Live preview disabled.	Vista previa en directo desactivada.
+Live aus	Live off	Desactivar directo
+Während der Vollbildvorschau pausiert.	Paused during fullscreen preview.	En pausa durante la vista previa a pantalla completa.
+Warte auf gültige Einstellungen.	Waiting for valid settings.	Esperando ajustes válidos.
+Live-Vorschau wird aktualisiert …	Updating live preview…	Actualizando vista previa en directo…
+Live · 640 × 360 · max. {0} FPS	Live · 640 × 360 · max. {0} FPS	Directo · 640 × 360 · máx. {0} FPS
+Profile werden geladen …	Loading profiles…	Cargando perfiles…
+Profile geladen. Die aktive Konfiguration bleibt unverändert.	Profiles loaded. The active configuration remains unchanged.	Perfiles cargados. La configuración activa no cambia.
+Profile konnten nicht geladen werden: 	Could not load profiles: 	No se pudieron cargar los perfiles: 
+Profil „{0}“ als Entwurf übernommen. Noch nicht auf die aktive Konfiguration angewendet.	Profile “{0}” loaded into the draft. Not yet applied to the active configuration.	Perfil «{0}» cargado en el borrador. Todavía no se ha aplicado a la configuración activa.
+Das Profil ist geladen. Mit Speichern wird der Entwurf zum aktiven Screensaver.	Profile loaded. Save to make the draft the active screensaver configuration.	Perfil cargado. Guarde el borrador para convertirlo en la configuración activa del salvapantallas.
+Profilaktion fehlgeschlagen: 	Profile operation failed: 	Error en la operación de perfil: 
+Bitte zuerst die Einstellungen korrigieren.	Please correct the settings first.	Corrija primero los ajustes.
+Aktueller Entwurf als eigenes Profil gespeichert.	Current draft saved as a custom profile.	Borrador actual guardado como perfil personalizado.
+Profil dupliziert. Die Kopie enthält die Einstellungen des ausgewählten Profils.	Profile duplicated. The copy contains the selected profile's settings.	Perfil duplicado. La copia contiene los ajustes del perfil seleccionado.
+Profil umbenannt.	Profile renamed.	Perfil renombrado.
+Aktueller Entwurf in das ausgewählte Profil übernommen.	Current draft saved to the selected profile.	Borrador actual guardado en el perfil seleccionado.
+Profil gelöscht. Die aktive Konfiguration bleibt unverändert.	Profile deleted. The active configuration remains unchanged.	Perfil eliminado. La configuración activa no cambia.
+Profil aktiviert. Die Einstellungen gelten beim nächsten Start des Screensavers.	Profile activated. The settings take effect the next time the screensaver starts.	Perfil activado. Los ajustes se aplicarán la próxima vez que se inicie el salvapantallas.
+Dieses Profil entspricht bereits der aktiven Konfiguration.	This profile already matches the active configuration.	Este perfil ya coincide con la configuración activa.
+Aktive Konfiguration über das Tray-Menü ausgewählt.	Active configuration selected via the tray menu.	Configuración activa seleccionada desde el menú de la bandeja.
+Profilwechsel fehlgeschlagen: 	Profile switch failed: 	Error al cambiar de perfil: 
+Aktiver Screensaver wird gestartet (gespeicherte Konfiguration).	Starting the active screensaver (saved configuration).	Iniciando el salvapantallas activo (configuración guardada).
+Screensaver beendet.	Screensaver stopped.	Salvapantallas detenido.
+Der Screensaver läuft bereits.	The screensaver is already running.	El salvapantallas ya está en ejecución.
+Screensaver beendet. Gespeicherte Konfiguration blieb unverändert.	Screensaver stopped. The saved configuration remained unchanged.	Salvapantallas detenido. La configuración guardada no cambió.
+Screensaver mit Fehlercode {0} beendet. Details siehe Ausgabe.	Screensaver exited with error code {0}. See output for details.	El salvapantallas finalizó con el código de error {0}. Consulte la salida para más detalles.
+Screensaver abgebrochen.	Screensaver cancelled.	Salvapantallas cancelado.
+Screensaver konnte nicht gestartet werden: 	Could not start screensaver: 	No se pudo iniciar el salvapantallas: 
+Alle Monitore	All monitors	Todos los monitores
+Aktiver Monitor	Active monitor	Monitor activo
+Benutzerdefiniert	Custom	Personalizado
+Nicht gefunden	Not found	No encontrado
+Nicht gespeichert	Unsaved	Sin guardar
+Konfiguration geladen	Configuration loaded	Configuración cargada
+Konfiguration wird geladen …	Loading configuration…	Cargando configuración…
+Bitte eine gültige Farbe eingeben (#RRGGBB oder #RRGGBB/#RRGGBB).	Please enter a valid colour (#RRGGBB or #RRGGBB/#RRGGBB).	Introduzca un color válido (#RRGGBB o #RRGGBB/#RRGGBB).
+Aktivierungszeit	Activation delay	Tiempo de activación
+Bildrate	Frame rate	Frecuencia de fotogramas
+Zeichengröße	Character size	Tamaño de carácter
+Minimale Geschwindigkeit	Minimum speed	Velocidad mínima
+Maximale Geschwindigkeit	Maximum speed	Velocidad máxima
+Tiefenebenen	Depth layers	Capas de profundidad
+Maskenintensität	Mask intensity	Intensidad de máscara
+Maskenkontrast	Mask contrast	Contraste de máscara
+Noch keine Konfigurationsdatei – Standardwerte wurden geladen.	No configuration file yet – defaults were loaded.	Todavía no hay archivo de configuración; se cargaron los valores predeterminados.
+Vorhandene wlmatrix-Konfiguration geladen.	Existing wlmatrix configuration loaded.	Configuración existente de wlmatrix cargada.
+Laden fehlgeschlagen: 	Loading failed: 	Error de carga: 
+Werkseinstellungen als Entwurf übernommen. Noch nicht gespeichert.	Factory defaults loaded into the draft. Not yet saved.	Valores predeterminados cargados en el borrador. Todavía no se han guardado.
+Classic: ASCII und ohne Glühen (Entwurf).	Classic: ASCII without glow (draft).	Classic: ASCII sin resplandor (borrador).
+Neo: Katakana und Glühen (Entwurf).	Neo: Katakana with glow (draft).	Neo: katakana con resplandor (borrador).
+Gespeichert. Die Änderungen gelten beim nächsten Start.	Saved. Changes take effect on the next launch.	Guardado. Los cambios se aplicarán en el próximo inicio.
+ Sicherung: 	 Backup: 	 Copia de seguridad: 
+Keine Änderungen zu speichern.	No changes to save.	No hay cambios que guardar.
+Speichern fehlgeschlagen: 	Saving failed: 	Error al guardar: 
+Vollbildvorschau läuft. Mit Maus oder Tastatur beenden; automatischer Stopp nach 60 Sekunden.	Fullscreen preview running. Use the mouse or keyboard to exit; automatic stop after 60 seconds.	Vista previa a pantalla completa en ejecución. Use el ratón o el teclado para salir; detención automática a los 60 segundos.
+Vorschau beendet.	Preview stopped.	Vista previa finalizada.
+Vorschau nach 60 Sekunden beendet.	Preview stopped after 60 seconds.	Vista previa finalizada después de 60 segundos.
+Vorschau beendet. Konfiguration blieb unverändert.	Preview stopped. The configuration remained unchanged.	Vista previa finalizada. La configuración no cambió.
+Vorschau mit Fehlercode {0} beendet. Details siehe Ausgabe.	Preview exited with error code {0}. See output for details.	La vista previa finalizó con el código de error {0}. Consulte la salida para más detalles.
+Vorschau abgebrochen.	Preview cancelled.	Vista previa cancelada.
+Vorschau fehlgeschlagen: 	Preview failed: 	Error en la vista previa: 
+Dienststatus wird ermittelt …	Checking service status…	Consultando el estado del servicio…
+Nicht installiert	Not installed	No instalado
+Maskiert	Masked	Enmascarado
+Nicht verfügbar	Unavailable	No disponible
+Aktiv	Active	Activo
+Gestoppt	Stopped	Detenido
+Fehler	Error	Error
+Wird gestartet	Starting	Iniciando
+Wird gestoppt	Stopping	Deteniendo
+Wird neu geladen	Reloading	Recargando
+Unbekannt: 	Unknown: 	Desconocido: 
+Aktiviert	Enabled	Activado
+Deaktiviert	Disabled	Desactivado
+Nur diese Sitzung	This session only	Solo esta sesión
+Unbekannt	Unknown	Desconocido
+Autostart deaktivieren	Disable autostart	Desactivar inicio automático
+Dienstverwaltung ist nur für Linux mit systemd verfügbar.	Service management is available only on Linux with systemd.	La gestión del servicio solo está disponible en Linux con systemd.
+Dienstauftrag wird ausgeführt …	Running service operation…	Ejecutando operación del servicio…
+Dienststatus hat sich geändert. Kein Auftrag ausgeführt.	Service status changed. No operation was performed.	El estado del servicio ha cambiado. No se ejecutó ninguna operación.
+Dienstauftrag erfolgreich ausgeführt.	Service operation completed successfully.	Operación del servicio completada correctamente.
+Dienstauftrag fehlgeschlagen: 	Service operation failed: 	Error en la operación del servicio: 
+wl-screensaver.service wurde nicht gefunden. Es wurde nichts installiert.	wl-screensaver.service was not found. Nothing was installed.	No se encontró wl-screensaver.service. No se instaló nada.
+Der Dienst ist maskiert. Studio hebt die Maskierung nicht automatisch auf.	The service is masked. Studio does not unmask it automatically.	El servicio está enmascarado. Studio no elimina el enmascaramiento automáticamente.
+Dienstfehler: 	Service error: 	Error del servicio: 
+Laufzeitstatus und Autostart werden unabhängig voneinander gesteuert.	Runtime status and autostart are controlled independently.	El estado de ejecución y el inicio automático se gestionan de forma independiente.
+Dienst kann nicht verwaltet werden: 	Service cannot be managed: 	No se puede gestionar el servicio: 
+Dienststatus nicht verfügbar: 	Service status unavailable: 	Estado del servicio no disponible: 
+Die Konfigurationsdatei ist ein symbolischer Link. Bitte die Zieldatei direkt bearbeiten.	The configuration file is a symbolic link. Please edit the target file directly.	El archivo de configuración es un enlace simbólico. Edite directamente el archivo de destino.
+unbekannt	unknown	desconocido
+Grün	Green	Verde
+Blau	Blue	Azul
+Cyan	Cyan	Cian
+Eisblau	Ice blue	Azul hielo
+Violett	Purple	Violeta
+Magenta	Magenta	Magenta
+Rosa	Pink	Rosa
+Rot	Red	Rojo
+Orange	Orange	Naranja
+Bernstein	Amber	Ámbar
+Gold	Gold	Dorado
+Limette	Lime	Lima
+Weiß	White	Blanco
+Alphanumerisch	Alphanumeric	Alfanumérico
+Binär	Binary	Binario
+Ziffern	Digits	Dígitos

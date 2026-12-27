@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:MatrixStudio.Core"
+             xmlns:vm="using:MatrixStudio.Desktop.ViewModels"
+             x:Class="MatrixStudio.Desktop.Views.StudioSettingsPanel"
+             x:DataType="vm:StudioShellViewModel">
+  <Border Classes="panel">
+    <StackPanel Spacing="12">
+      <TextBlock Text="Studio" Classes="section" />
+      <TextBlock Text="{x:Static loc:StudioText.TextSprache_f2a1cc71}" />
+      <ComboBox ItemsSource="{Binding LanguageOptions}"
+                SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                IsEnabled="{Binding CanChangeLanguage}" HorizontalAlignment="Stretch">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="loc:StudioLanguageOption">
+            <TextBlock Text="{Binding NativeName}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <TextBlock Text="{x:Static loc:StudioText.TextDieNeueSpracheWirdNach_5892684a}"
+                 Classes="muted" TextWrapping="Wrap" />
+      <CheckBox Content="{x:Static loc:StudioText.TextTraySymbolAnzeigen_bc836c75}" IsChecked="{Binding TrayEnabled, Mode=TwoWay}"
+                IsEnabled="{Binding CanChangeTray}" />
+      <TextBlock Text="{Binding TrayStatus}" Classes="muted" />
+      <CheckBox Content="{x:Static loc:StudioText.TextStudioBeiDerAnmeldungStarten_c7b30a00}" IsChecked="{Binding AutostartEnabled, Mode=TwoWay}"
+                IsEnabled="{Binding CanChangeAutostart}" />
+      <TextBlock Text="{Binding AutostartStatus}" Classes="muted" />
+      <Button Content="{x:Static loc:StudioText.TextStudioVollstNdigBeenden_9d4a27e1}" Command="{Binding ExitCommand}" />
+      <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontSize="12" />
+      <Separator />
+      <TextBlock Text="{x:Static loc:StudioText.TextOriginalprojekt_9cf3b51b}" Classes="section" />
+      <TextBlock Text="wlmatrix · Asaf Saar" FontWeight="SemiBold" Foreground="#78EDAB" />
+      <TextBlock Text="{x:Static loc:StudioText.TextCopyrightC2026AsafSaar_b966b0bb}" Classes="muted" />
+      <TextBlock Text="{x:Static loc:StudioText.TextMatrixScreensaverStudioUndDie_45ca360e}"
+                 Classes="muted" />
+      <WrapPanel Orientation="Horizontal">
+        <Button Content="{x:Static loc:StudioText.TextOriginalprojektAufGithub_ea924f05}" Click="OpenOriginalProject" Margin="0,0,8,6" />
+        <Button Content="{x:Static loc:StudioText.TextMitLizenzAnzeigen_93444ab0}" Click="ShowLicense" Margin="0,0,0,6" />
+      </WrapPanel>
+    </StackPanel>
+  </Border>
+</UserControl>
