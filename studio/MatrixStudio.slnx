@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/MatrixStudio.Core/MatrixStudio.Core.csproj" />
+  <Project Path="src/MatrixStudio.Desktop/MatrixStudio.Desktop.csproj" />
+  <Project Path="tests/MatrixStudio.Core.Tests/MatrixStudio.Core.Tests.csproj" />
+</Solution>

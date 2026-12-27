@@ -1,2 +1,37 @@
-/target
-/.tmp
+# Rust and .NET output
+/target/
+/dist-bin/
+/release/
+**/bin/
+**/obj/
+**/TestResults/
+**/__pycache__/
+*.pyc
+
+# IDE and local-only settings
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+.env
+.env.*
+*.pem
+*.key
+
+# Patch backups, archives and local release staging
+*.bak
+*.bak-*
+*.zip
+*.tar.gz
+*.tmp
+MS07_prepare.py
+MS07_public_assets/
+
+# Only dist/config.toml is the reviewed default configuration
+/config.toml
+/studio/config.toml
+**/profiles.json
+**/studio-settings.json

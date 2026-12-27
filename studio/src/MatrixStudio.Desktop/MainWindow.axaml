@@ -1,0 +1,204 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:MatrixStudio.Core"
+        xmlns:vm="using:MatrixStudio.Desktop.ViewModels"
+        xmlns:ms052="using:MatrixStudio.Desktop.Controls"
+        xmlns:ms05="using:MatrixStudio.Desktop.Views"
+        x:Class="MatrixStudio.Desktop.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Matrix Screensaver Studio" Width="1080" Height="820"
+        MinWidth="820" MinHeight="620" WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Border Grid.Row="0" Background="#0F1919" BorderBrush="#29413C" BorderThickness="0,0,0,1" Padding="24,18">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+        <StackPanel Spacing="4" VerticalAlignment="Center">
+          <TextBlock Text="Matrix Screensaver Studio" FontSize="26" FontWeight="SemiBold" Foreground="#78EDAB" />
+          <TextBlock Text="{Binding ConfigPath}" Classes="muted" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding ConfigPath}" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Button Content="{Binding LivePreviewButtonText}" Command="{Binding ToggleLivePreviewCommand}" IsEnabled="{Binding CanEdit}" />
+          <Button Content="{x:Static loc:StudioText.TextVollbildvorschau_7ff5351e}" Command="{Binding PreviewCommand}" IsEnabled="{Binding CanPreview}" />
+          <Button Content="{x:Static loc:StudioText.TextSpeichern_f6b2ff39}" Classes="primary" Command="{Binding SaveCommand}" IsEnabled="{Binding CanSave}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="1" IsVisible="{Binding IsLivePreviewEnabled}" Background="#101A1A"
+            BorderBrush="#29413C" BorderThickness="0,0,0,1" Padding="24,10">
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+        <Border Background="#000000" CornerRadius="6" Height="196" ClipToBounds="True">
+          <Image x:Name="LiveFrame" Source="{Binding LivePreviewImage}" Stretch="Uniform" />
+        </Border>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+          <TextBlock Text="{x:Static loc:StudioText.TextLiveVorschau_cabef988}" Classes="section" />
+          <TextBlock Text="{Binding LivePreviewStatus}" TextWrapping="Wrap" Foreground="#A5D3B7" />
+          <TextBlock Text="{x:Static loc:StudioText.TextEchterRendererNderungenAmEntwurf_d07cf977}"
+                     Classes="muted" TextWrapping="Wrap" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <ms052:ResponsiveTilePanel Margin="24,20" IsEnabled="{Binding CanEdit}">
+        <Border Classes="panel">
+            <StackPanel Spacing="14">
+              <TextBlock Text="{x:Static loc:StudioText.TextAllgemein_24eddd71}" Classes="section" />
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel Spacing="5">
+                  <TextBlock Text="{x:Static loc:StudioText.TextAktivierungNach_9a28a26c}" Classes="label" />
+                  <TextBox Text="{Binding IdleSeconds, Mode=TwoWay}" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{x:Static loc:StudioText.TextSekunden_137b664a}" Classes="muted" VerticalAlignment="Bottom" Margin="0,0,0,8" />
+              </Grid>
+              <StackPanel Spacing="5">
+                <TextBlock Text="{x:Static loc:StudioText.TextMonitormodus_25f97871}" Classes="label" />
+                <ComboBox ItemsSource="{Binding MonitorOptions}" SelectedItem="{Binding SelectedMonitor, Mode=TwoWay}" />
+              </StackPanel>
+              <TextBlock Text="{x:Static loc:StudioText.TextAlleErkanntenMonitoreWerdenStandardm_a09b2dd5}" Classes="muted" />
+              <Button Content="{x:Static loc:StudioText.TextJetztStarten_f67a1e28}" Command="{Binding StartActiveScreensaverCommand}" IsEnabled="{Binding CanEdit}" />
+            </StackPanel>
+          </Border>
+        <Border Classes="panel">
+            <StackPanel Spacing="14">
+              <TextBlock Text="{x:Static loc:StudioText.TextDarstellung_1da7a3b4}" Classes="section" />
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Content="Classic · ASCII" Command="{Binding ClassicCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                <Button Grid.Column="1" Content="Neo · Katakana" Command="{Binding NeoCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+              </Grid>
+              <StackPanel Spacing="5">
+                <TextBlock Text="{x:Static loc:StudioText.TextFarbschema_a95c93a8}" Classes="label" />
+                <Grid ColumnDefinitions="*,48" ColumnSpacing="10">
+                  <ComboBox ItemsSource="{Binding ColorOptions}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" />
+                  <Border Grid.Column="1" Background="{Binding ColorSwatch}" CornerRadius="5" BorderThickness="1" BorderBrush="#708680" />
+                </Grid>
+                <TextBox IsVisible="{Binding IsCustomColor}" Text="{Binding CustomColor, Mode=TwoWay}" PlaceholderText="{x:Static loc:StudioText.TextRrggbbOderKopfSpur_1eb05313}" />
+              </StackPanel>
+              <StackPanel Spacing="5">
+                <TextBlock Text="{x:Static loc:StudioText.TextZeichensatz_f6ac470b}" Classes="label" />
+                <ComboBox ItemsSource="{Binding CharsetOptions}" SelectedItem="{Binding SelectedCharset, Mode=TwoWay}" />
+                <TextBox IsVisible="{Binding IsCustomCharset}" Text="{Binding CustomCharset, Mode=TwoWay}" PlaceholderText="{x:Static loc:StudioText.TextEigeneZeichenZB01_ccd9446e}" />
+              </StackPanel>
+              <StackPanel Spacing="5">
+                <TextBlock Text="{x:Static loc:StudioText.TextSchriftdateiOptional_f0f741fb}" Classes="label" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <TextBox Text="{Binding FontPath, Mode=TwoWay}" PlaceholderText="{x:Static loc:StudioText.TextAutomatischeSchriftauswahl_0de01eb7}" />
+                  <Button Grid.Column="1" Content="{x:Static loc:StudioText.TextFfnen_e803ccfd}" Click="BrowseFont" />
+                </Grid>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        <Border Classes="panel">
+            <StackPanel Spacing="14">
+              <TextBlock Text="{x:Static loc:StudioText.TextAnimation_1dd10f24}" Classes="section" />
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <StackPanel Spacing="5">
+                  <TextBlock Text="{x:Static loc:StudioText.TextBildrateFps_1b4d6e27}" Classes="label" />
+                  <TextBox Text="{Binding Fps, Mode=TwoWay}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="5">
+                  <TextBlock Text="{x:Static loc:StudioText.TextZeichengrEPx_2d77e7cb}" Classes="label" />
+                  <TextBox Text="{Binding FontSize, Mode=TwoWay}" />
+                </StackPanel>
+              </Grid>
+              <TextBlock Text="{x:Static loc:StudioText.TextFallgeschwindigkeitZeilenProSekunde_cc9596b0}" Classes="label" />
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <StackPanel Spacing="5">
+                  <TextBlock Text="{x:Static loc:StudioText.TextMinimum_735beee2}" Classes="muted" />
+                  <TextBox Text="{Binding SpeedMin, Mode=TwoWay}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="5">
+                  <TextBlock Text="{x:Static loc:StudioText.TextMaximum_66c9ab17}" Classes="muted" />
+                  <TextBox Text="{Binding SpeedMax, Mode=TwoWay}" />
+                </StackPanel>
+              </Grid>
+              <StackPanel Spacing="5">
+                <TextBlock Text="{x:Static loc:StudioText.TextTiefenebenen14_6f4d075b}" Classes="label" />
+                <TextBox Text="{Binding Depth, Mode=TwoWay}" />
+              </StackPanel>
+              <CheckBox Content="{x:Static loc:StudioText.TextAdditivesGlHenBloom_563f5366}" IsChecked="{Binding Glow, Mode=TwoWay}" />
+              <TextBlock Text="{x:Static loc:StudioText.TextHHereBildratenMehrEbenen_fee6991a}" Classes="muted" />
+            </StackPanel>
+          </Border>
+        <Border Classes="panel">
+            <StackPanel Spacing="14">
+              <TextBlock Text="{x:Static loc:StudioText.TextOperatorView_0c9e92e3}" Classes="section" />
+              <TextBlock Text="{x:Static loc:StudioText.TextBildOderTextImZeichenregen_87c691ee}" Classes="muted" />
+              <StackPanel Spacing="5">
+                <TextBlock Text="{x:Static loc:StudioText.TextBildmaskePngOptional_d7335b70}" Classes="label" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <TextBox Text="{Binding MaskPath, Mode=TwoWay}" PlaceholderText="{x:Static loc:StudioText.TextKeineBildmaske_311eacef}" />
+                  <Button Grid.Column="1" Content="{x:Static loc:StudioText.TextFfnen_e803ccfd}" Click="BrowseMask" />
+                </Grid>
+              </StackPanel>
+              <StackPanel Spacing="5">
+                <TextBlock Text="{x:Static loc:StudioText.TextMaskentextOptional_f540b6aa}" Classes="label" />
+                <TextBox Text="{Binding MaskText, Mode=TwoWay}" PlaceholderText="{x:Static loc:StudioText.TextEigenerText_b961688f}" />
+                <TextBlock Text="{x:Static loc:StudioText.TextWennEinBildGewHlt_e6956442}" Classes="muted" />
+              </StackPanel>
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <StackPanel Spacing="5">
+                  <TextBlock Text="{x:Static loc:StudioText.TextIntensitT01_0a8c036a}" Classes="label" />
+                  <TextBox Text="{Binding MaskIntensity, Mode=TwoWay}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="5">
+                  <TextBlock Text="{x:Static loc:StudioText.TextKontrast01_ffac64d8}" Classes="label" />
+                  <TextBox Text="{Binding MaskContrast, Mode=TwoWay}" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+        <ms05:ServicePanel x:Name="ScreensaverServicePanel" />
+        <Border Classes="panel">
+            <StackPanel Spacing="10">
+              <TextBlock Text="{x:Static loc:StudioText.TextProfile_d696a35b}" Classes="section" />
+              <ComboBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile, Mode=TwoWay}"
+                        PlaceholderText="{x:Static loc:StudioText.TextProfilAuswHlen_7fcceb40}" />
+              <Button Content="{x:Static loc:StudioText.TextInEntwurfLaden_7fb36db8}" IsEnabled="{Binding HasSelectedProfile}" Click="LoadProfile" />
+              <TextBlock Text="{x:Static loc:StudioText.TextProfilname_3f5b0786}" Classes="label" />
+              <TextBox Text="{Binding ProfileName, Mode=TwoWay}" PlaceholderText="{x:Static loc:StudioText.TextNameFRNeuesProfil_e9304d76}" />
+              <WrapPanel Orientation="Horizontal" IsEnabled="{Binding CanWriteProfiles}">
+                <Button Content="{x:Static loc:StudioText.TextEntwurfAlsNeuesProfil_7dd8e144}" Command="{Binding CreateProfileCommand}" Margin="0,0,8,8" />
+                <Button Content="{x:Static loc:StudioText.TextDuplizieren_9d400c3d}" Command="{Binding DuplicateProfileCommand}" IsEnabled="{Binding HasSelectedProfile}" Margin="0,0,8,8" />
+                <Button Content="{x:Static loc:StudioText.TextUmbenennen_83e07ed1}" Command="{Binding RenameProfileCommand}" IsEnabled="{Binding CanModifyProfile}" Margin="0,0,8,8" />
+                <Button Content="{x:Static loc:StudioText.TextProfilAktualisieren_53283b4e}" IsEnabled="{Binding CanModifyProfile}" Click="UpdateProfile" Margin="0,0,8,8" />
+                <Button Content="{x:Static loc:StudioText.TextLSchen_6c2d3521}" IsEnabled="{Binding CanModifyProfile}" Click="DeleteProfile" Margin="0,0,8,8" />
+              </WrapPanel>
+              <Button Content="{x:Static loc:StudioText.TextProfileNeuLaden_66eb72fc}" Command="{Binding ReloadProfilesCommand}" />
+              <TextBlock Text="{Binding ProfileStatus}" Classes="muted" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+        <Border Classes="panel">
+            <StackPanel Spacing="10">
+              <TextBlock Text="{x:Static loc:StudioText.TextKonfiguration_8df29d8e}" Classes="section" />
+              <TextBlock Text="Renderer" Classes="label" />
+              <TextBlock Text="{Binding RendererPath}" Classes="muted" />
+              <WrapPanel Orientation="Horizontal">
+                <Button Content="{x:Static loc:StudioText.TextNeuLadenVerwerfen_8641a1fd}" Command="{Binding ReloadCommand}" Margin="0,0,8,8"/>
+                <Button Content="{x:Static loc:StudioText.TextWerkseinstellungen_61b7eacf}" Command="{Binding RestoreDefaultsCommand}" Margin="0,0,0,8"/>
+              </WrapPanel>
+              <TextBlock Text="{x:Static loc:StudioText.TextWerkseinstellungenWerdenZunChstNur_057eaa88}" Classes="muted" />
+              <TextBlock Text="{Binding LoadWarnings}" IsVisible="{Binding HasLoadWarnings}" TextWrapping="Wrap" Foreground="#E8C06F" FontSize="12" />
+            </StackPanel>
+          </Border>
+        <Border Classes="panel" IsVisible="{Binding HasPreviewOutput}">
+            <StackPanel Spacing="8">
+              <TextBlock Text="{x:Static loc:StudioText.TextLetzteRendererAusgabe_3a0ead4c}" Classes="section" />
+              <SelectableTextBlock Text="{Binding PreviewOutput}" TextWrapping="Wrap" FontSize="12" FontFamily="monospace" Foreground="#A5D3B7" />
+            </StackPanel>
+          </Border>
+      <ms05:StudioSettingsPanel x:Name="StudioSettings" />
+      </ms052:ResponsiveTilePanel>
+    </ScrollViewer>
+
+    <Border Grid.Row="3" Background="#0F1919" BorderBrush="#29413C" BorderThickness="0,1,0,0" Padding="24,12">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <StackPanel Spacing="4">
+          <TextBlock Text="{Binding DraftStatus}" FontWeight="SemiBold" Foreground="#83DFA7" />
+          <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" FontSize="13" />
+          <TextBlock Text="{Binding ValidationMessage}" IsVisible="{Binding HasValidationError}" TextWrapping="Wrap" Foreground="#FFA69A" FontSize="12" />
+        </StackPanel>
+        <Button Grid.Column="1" Content="{x:Static loc:StudioText.TextVorschauBeenden_8dd9d3e6}" IsVisible="{Binding IsBusy}" Command="{Binding StopPreviewCommand}" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

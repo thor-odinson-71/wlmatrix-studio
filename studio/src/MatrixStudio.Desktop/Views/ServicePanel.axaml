@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:MatrixStudio.Core"
+             xmlns:vm="using:MatrixStudio.Desktop.ViewModels"
+             x:Class="MatrixStudio.Desktop.Views.ServicePanel"
+             x:DataType="vm:ServicePanelViewModel">
+  <Border Classes="panel">
+    <StackPanel Spacing="12">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+        <TextBlock Text="{x:Static loc:StudioText.TextScreensaverDienst_ae11ea06}" Classes="section" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Content="{x:Static loc:StudioText.TextAktualisieren_96bf0098}" Command="{Binding RefreshCommand}"
+                IsEnabled="{Binding CanRefresh}" />
+      </Grid>
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+        <StackPanel Spacing="4">
+          <TextBlock Text="{x:Static loc:StudioText.TextHintergrunddienst_c2cb5a1a}" Classes="label" />
+          <TextBlock Text="{Binding RuntimeText}" Foreground="{Binding StatusBrush}" FontWeight="SemiBold" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Spacing="4">
+          <TextBlock Text="{x:Static loc:StudioText.TextAutostartBeiAnmeldung_438fba65}" Classes="label" />
+          <TextBlock Text="{Binding AutostartText}" FontWeight="SemiBold" />
+        </StackPanel>
+      </Grid>
+      <WrapPanel Orientation="Horizontal">
+        <Button Content="{x:Static loc:StudioText.TextDienstStarten_29494e88}" Command="{Binding StartCommand}" IsEnabled="{Binding CanStart}" Margin="0,0,8,6" />
+        <Button Content="{x:Static loc:StudioText.TextDienstStoppen_3e2e9d3b}" Command="{Binding StopCommand}" IsEnabled="{Binding CanStop}" Margin="0,0,8,6" />
+        <Button Content="{x:Static loc:StudioText.TextNeuStarten_3611a239}" Command="{Binding RestartCommand}" IsEnabled="{Binding CanRestart}" Margin="0,0,8,6" />
+      </WrapPanel>
+      <Button Content="{Binding AutostartButtonText}" Command="{Binding ToggleAutostartCommand}"
+              IsEnabled="{Binding CanToggleAutostart}" />
+      <TextBlock Text="{Binding StatusMessage}" Classes="muted" />
+      <TextBlock Text="{Binding ActionMessage}" TextWrapping="Wrap" FontSize="12" />
+      <TextBlock Text="{x:Static loc:StudioText.TextDienstStoppenDeaktiviertDieAutomatische_d089f1c9}" Classes="muted" />
+    </StackPanel>
+  </Border>
+</UserControl>

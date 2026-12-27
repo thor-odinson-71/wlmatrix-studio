@@ -1,0 +1,9 @@
+# The translation catalogue contains intentional spaces at the end of message prefixes.
+studio/localization/strings.tsv text eol=lf whitespace=-blank-at-eol
+# Installed scripts must retain Unix line endings.
+*.sh text eol=lf
+*.py text eol=lf
+studio/daemon/wl-screensaver text eol=lf
+dist/wl-screensaver text eol=lf
+# Preserve original upstream document bytes for evidence verification.
+studio/license-evidence/** -text
