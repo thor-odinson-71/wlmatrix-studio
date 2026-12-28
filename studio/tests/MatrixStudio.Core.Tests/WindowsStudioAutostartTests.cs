@@ -1,4 +1,5 @@
 using Microsoft.Win32;
+using System.Runtime.Versioning;
 using MatrixStudio.Core;
 
 namespace MatrixStudio.Core.Tests;
@@ -36,6 +37,7 @@ public sealed class WindowsAutostartCommandTests
     }
 }
 
+[SupportedOSPlatform("windows")]
 public sealed class WindowsStudioAutostartStoreTests
 {
     public static bool IsWindows => OperatingSystem.IsWindows();
