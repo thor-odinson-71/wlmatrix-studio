@@ -54,6 +54,8 @@ public sealed partial class StudioShellViewModel : ObservableObject
         }
     }
 
+    public bool SupportsWindowsScreensaver => WindowsScreensaver.IsSupported;
+    public bool CanSelectWindowsScreensaver => WindowsScreensaver.PackagedSaverExists;
     public bool CanChangeTray => _trayAvailable && _snapshot is not null;
     public bool SupportsStudioAutostart => _autostart is not null;
     public bool CanChangeAutostart => _autostart is not null && _autostartKnown
@@ -129,6 +131,20 @@ public sealed partial class StudioShellViewModel : ObservableObject
         OnPropertyChanged(nameof(AutostartEnabled));
         OnPropertyChanged(nameof(CanChangeAutostart));
         OnPropertyChanged(nameof(AutostartStatus));
+    }
+
+    [RelayCommand]
+    private void OpenWindowsScreensaverSettings()
+    {
+        try { WindowsScreensaver.OpenSettings(); }
+        catch (Exception ex) { Message = StudioText.T("Windows-Bildschirmschonereinstellungen: ") + ex.Message; }
+    }
+
+    [RelayCommand]
+    private void SelectWindowsScreensaver()
+    {
+        try { WindowsScreensaver.SelectPackagedSaver(); }
+        catch (Exception ex) { Message = StudioText.T("Windows-Bildschirmschonereinstellungen: ") + ex.Message; }
     }
 
     [RelayCommand]

@@ -48,6 +48,12 @@ jobs:
           dotnet publish studio/src/MatrixStudio.Desktop/MatrixStudio.Desktop.csproj -c Release -r win-x64 --self-contained true -o win-publish -warnaserror
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item target/release/wlmatrix.exe win-publish/wlmatrix.exe
+          Copy-Item target/release/wlmatrix.exe win-publish/wlmatrix.scr
           if (!(Test-Path win-publish/MatrixStudio.Desktop.exe)) { throw "Studio apphost missing" }
           if (!(Test-Path win-publish/wlmatrix.exe)) { throw "Renderer missing" }
           python studio/verify_preview_stream.py win-publish/wlmatrix.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python studio/verify_preview_stream.py win-publish/wlmatrix.scr
+      - name: Verify native screen saver thumbnail lifecycle
+        timeout-minutes: 3
+        run: python studio/verify_windows_screensaver.py win-publish/wlmatrix.scr

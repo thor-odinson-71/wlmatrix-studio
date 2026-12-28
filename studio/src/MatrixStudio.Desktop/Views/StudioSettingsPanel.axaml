@@ -27,6 +27,18 @@
       <TextBlock Text="{Binding AutostartStatus}" Classes="muted" IsVisible="{Binding SupportsStudioAutostart}" />
       <Button Content="{x:Static loc:StudioText.TextStudioVollstNdigBeenden_9d4a27e1}" Command="{Binding ExitCommand}" />
       <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontSize="12" />
+      <StackPanel Spacing="8" IsVisible="{Binding SupportsWindowsScreensaver}">
+        <Separator />
+        <TextBlock Text="{x:Static loc:StudioText.TextWindowsBildschirmschoner_1dd31fba}" Classes="section" />
+        <TextBlock Text="{x:Static loc:StudioText.TextWindowsVerwaltetWartezeitAktivierungUnd_ceb763b6}"
+                   Classes="muted" TextWrapping="Wrap" />
+        <Button Content="{x:Static loc:StudioText.TextMatrixAlsBildschirmschonerAuswHlen_60bfa696}"
+                Command="{Binding SelectWindowsScreensaverCommand}" IsEnabled="{Binding CanSelectWindowsScreensaver}" />
+        <TextBlock Text="{x:Static loc:StudioText.TextDieWindowsBildschirmschonerdateiFehlt_05511cbf}"
+                   Classes="muted" TextWrapping="Wrap" IsVisible="{Binding !CanSelectWindowsScreensaver}" />
+        <Button Content="{x:Static loc:StudioText.TextWindowsEinstellungenFfnen_0f0e4cbf}"
+                Command="{Binding OpenWindowsScreensaverSettingsCommand}" />
+      </StackPanel>
       <Separator />
       <TextBlock Text="{x:Static loc:StudioText.TextOriginalprojekt_9cf3b51b}" Classes="section" />
       <TextBlock Text="wlmatrix · Asaf Saar" FontWeight="SemiBold" Foreground="#78EDAB" />

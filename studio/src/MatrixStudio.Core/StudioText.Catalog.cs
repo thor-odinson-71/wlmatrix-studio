@@ -306,6 +306,13 @@ public static partial class StudioText
             ["Alphanumerisch"] = ("Alphanumeric", "Alfanumérico"),
             ["Binär"] = ("Binary", "Binario"),
             ["Ziffern"] = ("Digits", "Dígitos"),
+            ["Windows-Bildschirmschoner"] = ("Windows screen saver", "Protector de pantalla de Windows"),
+            ["Matrix als Bildschirmschoner auswählen"] = ("Select Matrix as screen saver", "Seleccionar Matrix como protector de pantalla"),
+            ["Windows-Einstellungen öffnen"] = ("Open Windows settings", "Abrir configuración de Windows"),
+            ["Windows verwaltet Wartezeit, Aktivierung und Kennwortschutz. Wähle Matrix nur aus einem dauerhaften Installationsordner aus."] = ("Windows manages the wait time, activation and password protection. Select Matrix only from a permanent installation folder.", "Windows gestiona el tiempo de espera, la activación y la protección con contraseña. Selecciona Matrix solo desde una carpeta de instalación permanente."),
+            ["Die Windows-Bildschirmschonerdatei fehlt."] = ("The Windows screen saver file is missing.", "Falta el archivo del protector de pantalla de Windows."),
+            ["Die Windows-Bildschirmschonereinstellungen konnten nicht geöffnet werden."] = ("Windows screen saver settings could not be opened.", "No se pudo abrir la configuración del protector de pantalla de Windows."),
+            ["Windows-Bildschirmschonereinstellungen: "] = ("Windows screen saver settings: ", "Configuración del protector de pantalla de Windows: "),
         };
 
     public static string TextVollbildvorschau_7ff5351e => T("Vollbildvorschau");
@@ -595,4 +602,11 @@ public static partial class StudioText
     public static string TextAlphanumerisch_569d71bd => T("Alphanumerisch");
     public static string TextBinR_4462b681 => T("Binär");
     public static string TextZiffern_507f2e07 => T("Ziffern");
+    public static string TextWindowsBildschirmschoner_1dd31fba => T("Windows-Bildschirmschoner");
+    public static string TextMatrixAlsBildschirmschonerAuswHlen_60bfa696 => T("Matrix als Bildschirmschoner auswählen");
+    public static string TextWindowsEinstellungenFfnen_0f0e4cbf => T("Windows-Einstellungen öffnen");
+    public static string TextWindowsVerwaltetWartezeitAktivierungUnd_ceb763b6 => T("Windows verwaltet Wartezeit, Aktivierung und Kennwortschutz. Wähle Matrix nur aus einem dauerhaften Installationsordner aus.");
+    public static string TextDieWindowsBildschirmschonerdateiFehlt_05511cbf => T("Die Windows-Bildschirmschonerdatei fehlt.");
+    public static string TextDieWindowsBildschirmschonereinstellungenKonntenNicht_c4455c5e => T("Die Windows-Bildschirmschonereinstellungen konnten nicht geöffnet werden.");
+    public static string TextWindowsBildschirmschonereinstellungen_bd8e10a6 => T("Windows-Bildschirmschonereinstellungen: ");
 }

@@ -34,6 +34,8 @@ use winit::window::{Fullscreen, Window, WindowId};
 
 mod multimonitor;
 mod preview_stream;
+#[cfg(any(windows, test))]
+mod win_scr;
 use multimonitor::{FullscreenApp, MonitorMode};
 
 // Monospace font *family names* we prefer, in order. We query these against the
@@ -413,6 +415,8 @@ struct App {
     parent_hwnd: Option<isize>,
     #[cfg(windows)]
     preview_size: (u32, u32),
+    #[cfg(windows)]
+    preview_error: Option<String>,
 }
 
 /// Rasterize the charset's glyphs at `font_px`; returns (glyphs, cell_w, cell_h).
@@ -731,6 +735,8 @@ impl App {
             parent_hwnd: None,
             #[cfg(windows)]
             preview_size: (0, 0),
+            #[cfg(windows)]
+            preview_error: None,
         }
     }
 
@@ -767,9 +773,11 @@ impl App {
             if let Some(nz) = NonZeroIsize::new(hwnd) {
                 let raw = RawWindowHandle::Win32(Win32WindowHandle::new(nz));
                 let (w, h) = self.preview_size;
-                // SAFETY: `hwnd` is the preview parent handed to us by Windows on
-                // the `/p <hwnd>` command line and is valid for this run.
+                // SAFETY: the preview entry point and resumed() validate the
+                // parent; CreateWindowEx also validates the handle at creation.
                 return unsafe { base.with_parent_window(Some(raw)) }
+                    .with_decorations(false)
+                    .with_active(false)
                     .with_inner_size(winit::dpi::PhysicalSize::new(w, h));
             }
         }
@@ -781,6 +789,10 @@ impl App {
         let attrs = self.window_attributes(monitor);
         let window = Rc::new(event_loop.create_window(attrs)
             .map_err(|err| format!("create_window: {err}"))?);
+        #[cfg(windows)]
+        if !self.is_preview() {
+            window.set_cursor_visible(false);
+        }
         let context = softbuffer::Context::new(window.clone())
             .map_err(|err| format!("softbuffer context: {err}"))?;
         let surface = softbuffer::Surface::new(&context, window.clone())
@@ -1239,8 +1251,18 @@ impl ApplicationHandler for App {
             return;
         }
         // This single-window handler remains the Windows /p preview path.
+        #[cfg(windows)]
+        if let Some(hwnd) = self.parent_hwnd {
+            let Some(size) = win_scr::client_size(hwnd) else {
+                event_loop.exit();
+                return;
+            };
+            self.preview_size = size;
+        }
         if let Err(err) = self.mount(event_loop, None) {
             eprintln!("wlmatrix: {err}");
+            #[cfg(windows)]
+            { self.preview_error = Some(err); }
             event_loop.exit();
         }
     }
@@ -1292,6 +1314,21 @@ impl ApplicationHandler for App {
     }
 
     fn about_to_wait(&mut self, event_loop: &ActiveEventLoop) {
+        #[cfg(windows)]
+        if let Some(hwnd) = self.parent_hwnd {
+            // The Settings dialog may disappear without sending our window a
+            // close event. Never leave an orphan preview process running.
+            let Some(size) = win_scr::client_size(hwnd) else {
+                event_loop.exit();
+                return;
+            };
+            if size != self.preview_size {
+                self.preview_size = size;
+                if let Some(window) = &self.window {
+                    let _ = window.request_inner_size(winit::dpi::PhysicalSize::new(size.0, size.1));
+                }
+            }
+        }
         let now = Instant::now();
         if now >= self.next_frame {
             self.next_frame = now + Duration::from_millis(1000 / self.fps.max(1));
@@ -1476,9 +1513,18 @@ fn main() {
     // Windows launches us with /s (run), /c (configure) or /p <hwnd> (preview).
     // These take precedence over the normal CLI; absent them, fall through.
     #[cfg(windows)]
-    if let Some(mode) = win_scr::parse_mode(&args) {
-        win_scr::run(mode);
-        return;
+    {
+        let is_scr = std::env::current_exe().ok().and_then(|p| {
+            p.extension().map(|ext| ext.eq_ignore_ascii_case("scr"))
+        }).unwrap_or(false);
+        match win_scr::parse_mode(&args, is_scr) {
+            Ok(Some(mode)) => {
+                if let Err(err) = win_scr::run(mode) { die(&err); }
+                return;
+            }
+            Ok(None) => {},
+            Err(err) => die(err),
+        }
     }
 
     // Load the config file first (CLI --config overrides the default path).
@@ -1599,120 +1645,3 @@ fn run_fullscreen(cfg: &Config) {
     }
 }
 
-/// Windows screensaver (`.scr`) command-line handling. When wlmatrix is renamed
-/// to `wlmatrix.scr` and installed, Windows launches it with `/s` (run), `/c`
-/// (configure), or `/p <hwnd>` (preview in the Settings dialog). The OS owns
-/// idle-launching, so there's no daemon — unlike the Linux setup in `dist/`.
-/// Ref: <https://learn.microsoft.com/windows/win32/winmsg/screen-saver-library>
-#[cfg(windows)]
-mod win_scr {
-    use super::{default_config_path, parse_config_text, run_fullscreen, App, Config};
-    use winit::event_loop::{ControlFlow, EventLoop};
-
-    pub enum Mode {
-        Run,
-        Configure,
-        Preview(isize),
-    }
-
-    /// Detect a screensaver flag in `args`. Forms seen in the wild:
-    ///   `/s`              run full-screen
-    ///   `/c`  `/c:<hwnd>` configure (any hwnd is the Settings dialog; we ignore it)
-    ///   `/p <hwnd>`  `/p:<hwnd>`  preview into a child of `<hwnd>`
-    /// Flags are case-insensitive and may use `-` instead of `/`. Returns `None`
-    /// when no screensaver flag is present (i.e. a normal CLI invocation).
-    pub fn parse_mode(args: &[String]) -> Option<Mode> {
-        for (i, a) in args.iter().enumerate() {
-            let a = a.trim();
-            let Some(rest) = a.strip_prefix('/').or_else(|| a.strip_prefix('-')) else {
-                continue;
-            };
-            let (flag, inline) = match rest.split_once(':') {
-                Some((f, v)) => (f, Some(v)),
-                None => (rest, None),
-            };
-            match flag.to_ascii_lowercase().as_str() {
-                "s" => return Some(Mode::Run),
-                "c" => return Some(Mode::Configure),
-                "p" => {
-                    // hwnd is either inline (`/p:123`) or the next arg (`/p 123`)
-                    let hwnd = inline
-                        .map(str::to_string)
-                        .or_else(|| args.get(i + 1).cloned())
-                        .and_then(|s| s.trim().parse::<isize>().ok());
-                    return hwnd.map(Mode::Preview);
-                }
-                _ => {}
-            }
-        }
-        None
-    }
-
-    pub fn run(mode: Mode) {
-        let cfg = load_cfg();
-        match mode {
-            Mode::Run => run_fullscreen(&cfg),
-            Mode::Configure => configure(),
-            Mode::Preview(hwnd) => preview(&cfg, hwnd),
-        }
-    }
-
-    /// The screensaver host passes no `--flags`, so config comes only from the file.
-    fn load_cfg() -> Config {
-        let mut cfg = Config::default();
-        if let Some(p) = default_config_path() {
-            if let Ok(text) = std::fs::read_to_string(p) {
-                parse_config_text(&text, &mut cfg);
-            }
-        }
-        cfg
-    }
-
-    /// wlmatrix has no GUI settings — it's configured via a TOML file — so the
-    /// "Settings" button just points the user at that file.
-    fn configure() {
-        use windows_sys::Win32::UI::WindowsAndMessaging::{MessageBoxW, MB_ICONINFORMATION, MB_OK};
-        let path = default_config_path()
-            .map(|p| p.display().to_string())
-            .unwrap_or_else(|| "%APPDATA%\\wlmatrix\\config.toml".to_string());
-        let body = wide(&format!(
-            "wlmatrix is configured with a text file:\n\n{path}\n\n\
-             Create or edit it to change color, style (classic/neo), depth, \
-             charset, and the hidden-image mask. See the project README for all \
-             keys. Changes take effect the next time the screensaver runs."
-        ));
-        let title = wide("wlmatrix");
-        // SAFETY: NUL-terminated UTF-16 strings; a null owner window is allowed.
-        unsafe {
-            MessageBoxW(std::ptr::null_mut(), body.as_ptr(), title.as_ptr(), MB_OK | MB_ICONINFORMATION);
-        }
-    }
-
-    /// Animate inside the Settings dialog's monitor thumbnail (a child of `hwnd`).
-    fn preview(cfg: &Config, hwnd: isize) {
-        let (w, h) = client_size(hwnd);
-        let event_loop = EventLoop::new().expect("event loop");
-        event_loop.set_control_flow(ControlFlow::Poll);
-        let mut app = App::new(cfg).into_preview(hwnd, w, h);
-        let _ = event_loop.run_app(&mut app);
-    }
-
-    /// Client-area size of the preview parent (small fallback if the call fails).
-    fn client_size(hwnd: isize) -> (u32, u32) {
-        use windows_sys::Win32::Foundation::RECT;
-        use windows_sys::Win32::UI::WindowsAndMessaging::GetClientRect;
-        let mut r = RECT { left: 0, top: 0, right: 0, bottom: 0 };
-        // SAFETY: `hwnd` is the preview parent passed on the `/p` command line.
-        let ok = unsafe { GetClientRect(hwnd as _, &mut r) };
-        if ok != 0 {
-            ((r.right - r.left).max(1) as u32, (r.bottom - r.top).max(1) as u32)
-        } else {
-            (200, 150)
-        }
-    }
-
-    /// UTF-16, NUL-terminated, for the `*W` Win32 APIs.
-    fn wide(s: &str) -> Vec<u16> {
-        s.encode_utf16().chain(std::iter::once(0)).collect()
-    }
-}
