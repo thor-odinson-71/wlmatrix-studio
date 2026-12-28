@@ -80,7 +80,7 @@ internal sealed class StudioTray
     public static StudioTray? Attach(Application app, MainWindow window, MainViewModel vm,
         StudioShellViewModel shell, Action showWindow, Action requestExit)
     {
-        if (!OperatingSystem.IsLinux()) return null;
+        if (!StudioPaths.SupportsLinuxIdleService) return null;
         StudioTray? tray = null;
         try
         {

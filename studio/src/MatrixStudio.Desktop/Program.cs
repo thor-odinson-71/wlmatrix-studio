@@ -32,7 +32,7 @@ internal static class Program
         CultureInfo.DefaultThreadCurrentUICulture = culture;
         StartInBackground = args.Contains("--background", StringComparer.Ordinal);
         string[] forwarded = args.Where(a => a != "--background").ToArray();
-        if (OperatingSystem.IsLinux())
+        if (StudioPaths.SupportsInstanceGate)
         {
             string directory = StudioInstanceGate.DefaultDirectory;
             using var instance = StudioInstanceGate.TryAcquire(directory);

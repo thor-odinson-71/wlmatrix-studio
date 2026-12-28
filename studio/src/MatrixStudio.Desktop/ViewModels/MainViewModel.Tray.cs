@@ -36,7 +36,7 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private async Task StartActiveScreensaverAsync(CancellationToken cancellationToken)
     {
-        if (IsBusy || _shuttingDown) return;
+        if (!StudioPaths.SupportsLinuxIdleService || IsBusy || _shuttingDown) return;
         try
         {
             IsBusy = true;

@@ -1,0 +1,53 @@
+name: Windows x64 build and tests
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.101.0'
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.405'
+      - name: Renderer tests
+        run: cargo test --locked
+        env:
+          RUSTFLAGS: "-D warnings"
+      - name: Renderer release build
+        run: cargo build --release --locked
+        env:
+          RUSTFLAGS: "-D warnings"
+      - name: Verify the native renderer preview stream
+        run: python studio/verify_preview_stream.py target/release/wlmatrix.exe
+      - name: Studio build
+        run: dotnet build studio/MatrixStudio.slnx -c Release -warnaserror
+      - name: Studio tests
+        run: dotnet test studio/MatrixStudio.slnx -c Release --no-build
+      - name: Self-contained Windows x64 publish (build verification only)
+        shell: pwsh
+        run: |
+          dotnet publish studio/src/MatrixStudio.Desktop/MatrixStudio.Desktop.csproj -c Release -r win-x64 --self-contained true -o win-publish -warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item target/release/wlmatrix.exe win-publish/wlmatrix.exe
+          if (!(Test-Path win-publish/MatrixStudio.Desktop.exe)) { throw "Studio apphost missing" }
+          if (!(Test-Path win-publish/wlmatrix.exe)) { throw "Renderer missing" }
+          python studio/verify_preview_stream.py win-publish/wlmatrix.exe

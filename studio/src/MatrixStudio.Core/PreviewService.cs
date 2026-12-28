@@ -16,6 +16,7 @@ public sealed class PreviewService
             UseShellExecute = false,
             RedirectStandardError = true,
             RedirectStandardOutput = true,
+            CreateNoWindow = true,
             WorkingDirectory = workingDirectory
         };
         info.ArgumentList.Add("--config");
@@ -27,7 +28,7 @@ public sealed class PreviewService
     {
         settings.Validate();
         cancellationToken.ThrowIfCancellationRequested();
-        string renderer = StudioPaths.FindRenderer() ?? throw new FileNotFoundException(StudioText.T("wlmatrix wurde nicht in ~/.local/bin oder PATH gefunden."));
+        string renderer = StudioPaths.FindRenderer() ?? throw new FileNotFoundException(StudioText.T("wlmatrix wurde nicht gefunden."));
         var temp = Directory.CreateTempSubdirectory("matrix-studio-");
         try
         {

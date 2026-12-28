@@ -34,7 +34,7 @@ internal sealed class StudioHost
         _desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
         string configDir = Path.GetDirectoryName(vm.ConfigPath)!;
         _shell = new(new StudioPreferencesStore(Path.Combine(configDir, "studio-settings.json")),
-            StudioAutostartStore.ForCurrentUser());
+            StudioPaths.SupportsLinuxIdleService ? StudioAutostartStore.ForCurrentUser() : null);
         _servicePanel = window.FindControl<ServicePanel>("ScreensaverServicePanel")
             ?? throw new InvalidOperationException(StudioText.T("Das Dienstpanel wurde nicht gefunden."));
         var settings = window.FindControl<StudioSettingsPanel>("StudioSettings")

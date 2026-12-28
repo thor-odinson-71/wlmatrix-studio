@@ -7,7 +7,7 @@ public sealed class StudioInstanceGate : IDisposable
     private readonly string _request;
     private StudioInstanceGate(FileStream stream, string request) { _lock = stream; _request = request; }
 
-    public static string DefaultDirectory => Path.Combine(StudioPaths.Home, ".cache", "matrix-studio", "session");
+    public static string DefaultDirectory => StudioPaths.CurrentLayout().SessionDirectory;
     private static string RequestPath(string directory) => Path.Combine(directory, "show.request");
 
     public static StudioInstanceGate? TryAcquire(string directory)

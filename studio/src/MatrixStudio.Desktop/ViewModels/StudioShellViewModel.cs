@@ -7,7 +7,7 @@ namespace MatrixStudio.Desktop.ViewModels;
 public sealed partial class StudioShellViewModel : ObservableObject
 {
     private readonly StudioPreferencesStore _preferences;
-    private readonly StudioAutostartStore _autostart;
+    private readonly IStudioAutostartStore? _autostart;
     private StudioPreferencesSnapshot? _snapshot;
     private bool _trayEnabled = true;
     private bool _autostartEnabled;
@@ -18,7 +18,7 @@ public sealed partial class StudioShellViewModel : ObservableObject
     public event Action<bool>? TrayVisibilityChanged;
     public event Action? ExitRequested;
 
-    public StudioShellViewModel(StudioPreferencesStore preferences, StudioAutostartStore autostart)
+    public StudioShellViewModel(StudioPreferencesStore preferences, IStudioAutostartStore? autostart)
     {
         _preferences = preferences;
         _autostart = autostart;
@@ -55,12 +55,13 @@ public sealed partial class StudioShellViewModel : ObservableObject
     }
 
     public bool CanChangeTray => _trayAvailable && _snapshot is not null;
-    public bool CanChangeAutostart => OperatingSystem.IsLinux() && _autostartKnown
+    public bool SupportsStudioAutostart => _autostart is not null;
+    public bool CanChangeAutostart => _autostart is not null && _autostartKnown
         && (_autostart.LauncherExists || _autostartEnabled);
     public string TrayStatus => !_trayAvailable ? StudioText.T("Tray nicht verfügbar – Studio bleibt ein Fensterprogramm.")
         : _trayEnabled ? StudioText.T("Schließen oder Minimieren legt Studio ins Tray.")
         : StudioText.T("Tray ausgeblendet. Schließen beendet Studio.");
-    public string AutostartStatus => !_autostartKnown ? StudioText.T("Autostart konnte nicht ermittelt werden.")
+    public string AutostartStatus => _autostart is null ? "" : !_autostartKnown ? StudioText.T("Autostart konnte nicht ermittelt werden.")
         : !_autostart.LauncherExists ? StudioText.T("Eigenständigen Studio-Launcher zuerst installieren.")
         : _autostartEnabled ? (_trayEnabled && _trayAvailable ? StudioText.T("Studio startet bei der Anmeldung im Tray.")
             : StudioText.T("Studio startet bei der Anmeldung als Fenster."))
@@ -95,7 +96,7 @@ public sealed partial class StudioShellViewModel : ObservableObject
         get => _autostartEnabled;
         set
         {
-            if (_autostartEnabled == value || !CanChangeAutostart) return;
+            if (_autostart is null || _autostartEnabled == value || !CanChangeAutostart) return;
             try
             {
                 _autostart.SetEnabled(value);
@@ -117,7 +118,7 @@ public sealed partial class StudioShellViewModel : ObservableObject
 
     public void RefreshAutostart()
     {
-        if (!OperatingSystem.IsLinux()) return;
+        if (_autostart is null) return;
         try { _autostartEnabled = _autostart.IsEnabled(); _autostartKnown = true; }
         catch (Exception ex) { _autostartKnown = false; Message = StudioText.T("Autostart: ") + ex.Message; }
         NotifyAutostart();

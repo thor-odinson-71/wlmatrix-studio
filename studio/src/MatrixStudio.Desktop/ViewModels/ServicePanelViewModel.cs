@@ -102,7 +102,7 @@ public sealed partial class ServicePanelViewModel(ScreensaverService service) : 
     private async Task RunAsync(ScreensaverServiceAction? action)
     {
         if (IsBusy || _lifetime is null) return;
-        if (!OperatingSystem.IsLinux())
+        if (!StudioPaths.SupportsLinuxIdleService)
         {
             Status = ScreensaverServiceStatus.Unknown;
             StatusMessage = StudioText.T("Dienstverwaltung ist nur für Linux mit systemd verfügbar.");

@@ -67,38 +67,3 @@ public sealed class ConfigStore
         }
     }
 }
-
-public static class StudioPaths
-{
-    public static string Home => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-
-    public static string DefaultConfigPath()
-    {
-        string basePath;
-        if (OperatingSystem.IsWindows())
-            basePath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        else if (OperatingSystem.IsMacOS())
-            basePath = System.IO.Path.Combine(Home, "Library", "Application Support");
-        else
-        {
-            var xdg = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME");
-            basePath = !string.IsNullOrWhiteSpace(xdg) && System.IO.Path.IsPathFullyQualified(xdg)
-                ? xdg : System.IO.Path.Combine(Home, ".config");
-        }
-        return System.IO.Path.Combine(basePath, "wlmatrix", "config.toml");
-    }
-
-    public static string? FindRenderer()
-    {
-        string binary = OperatingSystem.IsWindows() ? "wlmatrix.exe" : "wlmatrix";
-        string local = System.IO.Path.Combine(Home, ".local", "bin", binary);
-        if (File.Exists(local)) return local;
-        foreach (string directory in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(System.IO.Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
-        {
-            if (!System.IO.Path.IsPathFullyQualified(directory)) continue;
-            string candidate = System.IO.Path.Combine(directory, binary);
-            if (File.Exists(candidate)) return candidate;
-        }
-        return null;
-    }
-}

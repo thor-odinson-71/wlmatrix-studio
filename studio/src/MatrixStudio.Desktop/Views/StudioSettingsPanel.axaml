@@ -23,8 +23,8 @@
                 IsEnabled="{Binding CanChangeTray}" />
       <TextBlock Text="{Binding TrayStatus}" Classes="muted" />
       <CheckBox Content="{x:Static loc:StudioText.TextStudioBeiDerAnmeldungStarten_c7b30a00}" IsChecked="{Binding AutostartEnabled, Mode=TwoWay}"
-                IsEnabled="{Binding CanChangeAutostart}" />
-      <TextBlock Text="{Binding AutostartStatus}" Classes="muted" />
+                IsEnabled="{Binding CanChangeAutostart}" IsVisible="{Binding SupportsStudioAutostart}" />
+      <TextBlock Text="{Binding AutostartStatus}" Classes="muted" IsVisible="{Binding SupportsStudioAutostart}" />
       <Button Content="{x:Static loc:StudioText.TextStudioVollstNdigBeenden_9d4a27e1}" Command="{Binding ExitCommand}" />
       <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontSize="12" />
       <Separator />

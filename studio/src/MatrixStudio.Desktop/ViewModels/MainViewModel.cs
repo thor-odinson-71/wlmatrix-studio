@@ -42,6 +42,8 @@ public sealed partial class MainViewModel : ObservableObject
     public IReadOnlyList<string> MonitorOptions { get; } = [All, Active];
     public IReadOnlyList<string> ColorOptions { get; } = [.. ColorCatalog.Names.Select(code => StudioText.PaletteLabel(code)), Custom];
     public IReadOnlyList<string> CharsetOptions { get; } = [.. ColorCatalog.Charsets.Select(code => StudioText.CharsetLabel(code)), Custom];
+    // Until the native Windows integration is connected, do not expose Linux-only controls.
+    public bool SupportsLinuxIdleService => StudioPaths.SupportsLinuxIdleService;
     public bool CanEdit => !IsBusy;
     public bool CanSave => !IsBusy && !HasValidationError && _snapshot is not null;
     public bool CanPreview => !IsBusy && !HasValidationError;

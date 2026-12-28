@@ -4,6 +4,9 @@ namespace MatrixStudio.Core.Tests;
 
 public sealed class StudioAutostartTests : IDisposable
 {
+    public static bool IsLinux => OperatingSystem.IsLinux();
+    private const string LinuxOnly = "XDG .desktop autostart is a Linux-only integration.";
+
     private readonly DirectoryInfo _temp = Directory.CreateTempSubdirectory("studio-auto-");
     private StudioAutostartStore Store => new(Path.Combine(_temp.FullName, "autostart", "matrix-studio.desktop"),
         Path.Combine(_temp.FullName, "bin", "matrix studio"));
@@ -14,17 +17,17 @@ public sealed class StudioAutostartTests : IDisposable
         File.WriteAllText(Store.Launcher, "fake launcher");
     }
 
-    [Fact]
+    [Fact(Skip = LinuxOnly, SkipUnless = nameof(IsLinux))]
     public void NoFileMeansAutostartDisabled() => Assert.False(Store.IsEnabled());
 
-    [Fact]
+    [Fact(Skip = LinuxOnly, SkipUnless = nameof(IsLinux))]
     public void CannotEnableWithoutInstalledLauncher()
     {
         Assert.Throws<FileNotFoundException>(() => Store.SetEnabled(true));
         Assert.False(File.Exists(Store.Path));
     }
 
-    [Fact]
+    [Fact(Skip = LinuxOnly, SkipUnless = nameof(IsLinux))]
     public void ExplicitEnableDisableOnlyControlsStudioEntry()
     {
         InstallFakeLauncher();
@@ -39,7 +42,7 @@ public sealed class StudioAutostartTests : IDisposable
         Assert.True(File.Exists(Store.Launcher));
     }
 
-    [Fact]
+    [Fact(Skip = LinuxOnly, SkipUnless = nameof(IsLinux))]
     public void LauncherWithSpacesIsQuotedAsOneDesktopArgument()
     {
         string text = StudioAutostartStore.Render(Store.Launcher);
@@ -47,7 +50,7 @@ public sealed class StudioAutostartTests : IDisposable
         Assert.Contains(StudioAutostartStore.Marker, text);
     }
 
-    [Theory]
+    [Theory(Skip = LinuxOnly, SkipUnless = nameof(IsLinux))]
     [InlineData("/tmp/bad%u")]
     [InlineData("/tmp/bad\nlaunch")]
     [InlineData("/tmp/bad\"launch")]
@@ -57,7 +60,7 @@ public sealed class StudioAutostartTests : IDisposable
         Assert.Throws<ArgumentException>(() => StudioAutostartStore.Render(path));
     }
 
-    [Fact]
+    [Fact(Skip = LinuxOnly, SkipUnless = nameof(IsLinux))]
     public void ForeignAutostartEntryIsPreserved()
     {
         InstallFakeLauncher();
@@ -69,7 +72,7 @@ public sealed class StudioAutostartTests : IDisposable
         Assert.Equal(foreign, File.ReadAllText(Store.Path));
     }
 
-    [Fact]
+    [Fact(Skip = LinuxOnly, SkipUnless = nameof(IsLinux))]
     public void ExternallyEditedManagedEntryIsNotOverwritten()
     {
         InstallFakeLauncher();

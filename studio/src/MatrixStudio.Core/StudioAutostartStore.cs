@@ -2,8 +2,15 @@ using System.Text;
 
 namespace MatrixStudio.Core;
 
-/// <summary>Desktop autostart for Studio only; never edits the wl-screensaver user unit.</summary>
-public sealed class StudioAutostartStore(string desktopFile, string launcher)
+public interface IStudioAutostartStore
+{
+    bool LauncherExists { get; }
+    bool IsEnabled();
+    void SetEnabled(bool enabled);
+}
+
+/// <summary>Linux desktop autostart for Studio only; never edits the wl-screensaver user unit.</summary>
+public sealed class StudioAutostartStore(string desktopFile, string launcher) : IStudioAutostartStore
 {
     public const string Marker = "X-MatrixStudio-Managed=true";
     public string Path { get; } = System.IO.Path.GetFullPath(desktopFile);

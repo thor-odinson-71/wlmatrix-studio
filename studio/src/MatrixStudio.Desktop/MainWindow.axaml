@@ -43,7 +43,7 @@
         <Border Classes="panel">
             <StackPanel Spacing="14">
               <TextBlock Text="{x:Static loc:StudioText.TextAllgemein_24eddd71}" Classes="section" />
-              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="{Binding SupportsLinuxIdleService}">
                 <StackPanel Spacing="5">
                   <TextBlock Text="{x:Static loc:StudioText.TextAktivierungNach_9a28a26c}" Classes="label" />
                   <TextBox Text="{Binding IdleSeconds, Mode=TwoWay}" />
@@ -55,7 +55,7 @@
                 <ComboBox ItemsSource="{Binding MonitorOptions}" SelectedItem="{Binding SelectedMonitor, Mode=TwoWay}" />
               </StackPanel>
               <TextBlock Text="{x:Static loc:StudioText.TextAlleErkanntenMonitoreWerdenStandardm_a09b2dd5}" Classes="muted" />
-              <Button Content="{x:Static loc:StudioText.TextJetztStarten_f67a1e28}" Command="{Binding StartActiveScreensaverCommand}" IsEnabled="{Binding CanEdit}" />
+              <Button Content="{x:Static loc:StudioText.TextJetztStarten_f67a1e28}" Command="{Binding StartActiveScreensaverCommand}" IsEnabled="{Binding CanEdit}" IsVisible="{Binding SupportsLinuxIdleService}" />
             </StackPanel>
           </Border>
         <Border Classes="panel">

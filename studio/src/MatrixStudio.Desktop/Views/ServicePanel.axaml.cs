@@ -15,6 +15,7 @@ public partial class ServicePanel : UserControl
 
     public void BeginBackgroundMonitoring()
     {
+        if (!StudioPaths.SupportsLinuxIdleService) return;
         _backgroundMonitoring = true;
         _vm.Attach();
         _timer.Start();
@@ -32,6 +33,8 @@ public partial class ServicePanel : UserControl
     {
         InitializeComponent();
         DataContext = _vm;
+        IsVisible = StudioPaths.SupportsLinuxIdleService;
+        if (!IsVisible) return;
         _timer.Tick += async (_, _) => await _vm.RefreshAsync();
         AttachedToVisualTree += async (_, _) =>
         {
