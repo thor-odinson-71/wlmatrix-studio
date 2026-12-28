@@ -12,6 +12,17 @@ internal static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        if (OperatingSystem.IsWindows() && args.Length == 1 &&
+            args[0] is "--installer-check-uninstall" or "--installer-remove-autostart")
+        {
+            Environment.ExitCode = WindowsInstallRegistration.Check(AppContext.BaseDirectory,
+                args[0] == "--installer-remove-autostart");
+            return;
+        }
+        // Existence of this session-local object tells Setup that Studio is running.
+        using var installerGuard = OperatingSystem.IsWindows()
+            ? new Mutex(false, @"Local\MatrixScreensaverStudio.StudioProcess.v1")
+            : null;
         string language = StudioText.ResolveLanguage(CultureInfo.CurrentUICulture.Name);
         try
         {

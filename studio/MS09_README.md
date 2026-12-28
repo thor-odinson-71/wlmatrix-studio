@@ -98,8 +98,44 @@ test is still required.
 
 Reference: [Microsoft Run and RunOnce keys](https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys).
 
+## MS09.4: Per-user Windows installer
+
+Developer builds use Inno Setup 6, Windows 11 x64 and the self-contained
+.NET publish. The installer uses a fixed directory under
+`%LOCALAPPDATA%\Programs\Matrix Screensaver Studio` (no administrator rights
+requested), creates a Start Menu entry and registers the uninstaller in
+Installed Apps. It does not activate the screen saver or login startup.
+
+- The staged payload contains a SHA-256 receipt, upstream/Studio attribution,
+  and dependency evidence for the actual Windows RID. The installer validates
+  existing receipts and files, refuses unmanaged locations and occupied
+  conflicting paths, and retains verified copies under
+  `%LOCALAPPDATA%\MatrixStudio\installer-backups` before updating.
+- An existing changed owned file prevents update/removal rather than silently
+  overwriting it. Missing files can be repaired by reinstalling, provided the
+  receipt and registration are intact. Older owned files may remain until
+  uninstall. Backups are retained for manual recovery; they are not an
+  automatic transaction rollback. Foreign files are not recursively removed.
+- Close Studio via Exit in the tray and dismiss fullscreen/preview renderers
+  before installation or removal. Setup checks session-local application
+  mutexes; do not start a new renderer or Studio during installation.
+- Before removal, select a different non-wlmatrix screen saver or None using
+  Windows settings. The uninstaller refuses a current or policy-selected
+  wlmatrix reference (including ambiguous filenames). It removes only the
+  exact managed Run value; personal configuration, profiles, preferences and
+  backups remain. It does not change Windows idle, sign-in or policy settings.
+- Installer and uninstaller pages are available in English, German and Spanish.
+  The candidate is unsigned; it is not an official release.
+
+Windows CI compiles and exercises a real silent installation, reinstallation,
+backup and uninstallation in its disposable runner account. It checks refusal
+of an unmanaged directory and a modified owned file, exact Run ownership,
+and retention of unrelated files. The dependency inventory is uploaded for
+review. A candidate binary is uploaded only after the inventory has no review
+flags and the installation tests have passed. Full license review and real
+Windows 11 acceptance remain required before release.
+
 ## Next stages
-- MS09.4: User-local installer/uninstaller, receipts, backups and Windows dependency license evidence.
 - MS09.5: Windows release packaging CI; no publishing without successful checks.
 - MS09.6: Live Windows 11 two-monitor and installer acceptance tests.
 - MS09.7: Release v0.2.0 for Linux x64 and Windows x64.

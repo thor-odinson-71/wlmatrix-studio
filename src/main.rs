@@ -1508,6 +1508,9 @@ fn attach_parent_console() {
 fn main() {
     #[cfg(windows)]
     attach_parent_console();
+    #[cfg(windows)]
+    let _activity = win_fullscreen_lock::FullscreenGuard::activity()
+        .unwrap_or_else(|e| die(&format!("cannot register renderer activity: {e}")));
 
     let args: Vec<String> = std::env::args().skip(1).collect();
 

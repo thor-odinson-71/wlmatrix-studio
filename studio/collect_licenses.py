@@ -20,7 +20,7 @@ SUFFIXES = {"",".txt",".md",".rst",".html",".htm",".adoc",".text",".rtf",".xml",
 # These are commonly used extensions for license names, e.g. LICENSE.MIT.
 LICENSE_SUFFIXES = {".mit",".apache",".bsd",".mpl",".zlib",".unicode",".ofl",".cc0",".isc",".gpl",".lgpl"}
 MAX_DOC_BYTES = 16*1024*1024
-TRIPLES = {"linux-x64":"x86_64-unknown-linux-gnu","linux-arm64":"aarch64-unknown-linux-gnu"}
+TRIPLES = {"linux-x64":"x86_64-unknown-linux-gnu","linux-arm64":"aarch64-unknown-linux-gnu","win-x64":"x86_64-pc-windows-msvc"}
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))

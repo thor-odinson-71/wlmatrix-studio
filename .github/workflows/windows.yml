@@ -17,7 +17,7 @@ concurrency:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
         with:
@@ -60,3 +60,52 @@ jobs:
       - name: Verify real Studio background and window lifecycle
         timeout-minutes: 3
         run: python studio/verify_windows_studio.py win-publish/MatrixStudio.Desktop.exe
+      - name: Windows payload receipt tests
+        run: python -m unittest discover -s studio -p 'test_windows_payload.py' -v
+      - name: Stage Windows package and collect dependency evidence
+        run: python studio/windows/prepare_payload.py win-publish win-staging
+      - name: Compile the per-user Windows installer
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) { throw "Inno Setup 6 is required on the Windows runner" }
+          $staging = (Resolve-Path win-staging).Path
+          $out = Join-Path (Get-Location).Path 'win-installer'
+          & $iscc "/DStaging=$staging" "/DOutput=$out" "studio/windows/MatrixStudio.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify actual Windows installation, repair and removal
+        timeout-minutes: 12
+        run: python studio/windows/verify_installer.py win-installer/MatrixStudio-windows-x64-Setup.exe
+      - name: Windows dependency review artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-dependency-review
+          path: |
+            win-staging/payload/credits/third-party-licenses/inventory.json
+            win-staging/payload/credits/THIRD_PARTY_NOTICES.md
+          if-no-files-found: error
+      - name: Check Windows license evidence before sharing binaries
+        id: evidence
+        shell: pwsh
+        run: |
+          $inventory = Get-Content win-staging/payload/credits/third-party-licenses/inventory.json -Raw | ConvertFrom-Json
+          $gaps = @($inventory.packages | Where-Object { $_.review.Count -gt 0 })
+          if ($gaps.Count -gt 0) {
+            Write-Host "Windows license evidence needs review before candidate distribution: $($gaps.Count) entries"
+            "complete=false" >> $env:GITHUB_OUTPUT
+          } else {
+            "complete=true" >> $env:GITHUB_OUTPUT
+          }
+      - name: Record installer checksum
+        if: steps.evidence.outputs.complete == 'true'
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash win-installer/MatrixStudio-windows-x64-Setup.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  MatrixStudio-windows-x64-Setup.exe" | Set-Content -Encoding ascii win-installer/SHA256SUMS
+      - name: Upload verified unsigned developer candidate
+        if: steps.evidence.outputs.complete == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: wlmatrix-studio-windows-x64-dev
+          path: win-installer/
+          if-no-files-found: error
