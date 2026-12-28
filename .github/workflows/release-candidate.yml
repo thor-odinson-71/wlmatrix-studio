@@ -1,0 +1,55 @@
+name: Cross-platform release candidate
+
+on:
+  push:
+    branches:
+      - '**'
+      - '!ms09/antivirus-review'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    uses: ./.github/workflows/build.yml
+  windows:
+    uses: ./.github/workflows/windows.yml
+  assemble:
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Test release acceptance rules
+        run: python3 -m unittest discover -s studio -p 'test_release_candidate.py' -v
+      - name: Download Linux input from this run
+        uses: actions/download-artifact@v8
+        with:
+          name: wlmatrix-studio-linux-x64
+          path: inputs/linux-x64
+          digest-mismatch: error
+      - name: Download Windows input from this run
+        uses: actions/download-artifact@v8
+        with:
+          name: wlmatrix-studio-windows-x64-dev
+          path: inputs/win-x64
+          digest-mismatch: error
+      - name: Assemble verified same-source developer candidate
+        run: python3 studio/release_candidate.py assemble inputs/linux-x64 inputs/win-x64 release-candidate
+      - name: Upload candidate for review only
+        uses: actions/upload-artifact@v7
+        with:
+          name: wlmatrix-studio-release-candidate
+          path: release-candidate/
+          if-no-files-found: error
+          overwrite: true

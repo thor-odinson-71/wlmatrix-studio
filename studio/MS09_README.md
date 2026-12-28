@@ -135,7 +135,47 @@ review. A candidate binary is uploaded only after the inventory has no review
 flags and the installation tests have passed. Full license review and real
 Windows 11 acceptance remain required before release.
 
+## MS09.5: Same-source cross-platform release candidate
+
+The **Cross-platform release candidate** GitHub Actions workflow calls the existing
+Linux and Windows build workflows in parallel. Both check out the exact workflow
+commit. The assembly job runs only after both jobs succeed; it downloads only
+the two named artifacts from that workflow run and verifies their artifact digests.
+
+Each platform's package, checksum, dependency inventory and notices must pass
+the release input gate before upload. The gate checks platform identity, package
+hashes, dependency review flags, recorded evidence, and MPL covered-source
+archives. Linux evidence is checked inside the tarball; Windows evidence is
+checked against the receipt of the staged and installation-tested payload.
+Both jobs record commit, Studio version, repository, CI run, attempt and hashes
+in BUILD.json. The Windows receipt and renderer SHA-256 are retained for review.
+A different commit, run, version, missing artifact or altered file prevents assembly.
+Rerunning failed jobs may reuse a successful input from the same commit and run;
+the individual attempt numbers are retained.
+
+The combined CI artifact **wlmatrix-studio-release-candidate** contains:
+
+- MatrixStudio-linux-x64.tar.gz
+- MatrixStudio-windows-x64-Setup.exe
+- SHA256SUMS (both packages)
+- RELEASE_MANIFEST.json (source provenance and release gates)
+- RELEASE_CANDIDATE.md (development status)
+- license-review/linux-x64/ and license-review/win-x64/ (platform-specific
+  manifests, inventory, notices, checksums and Windows installer attribution/receipt)
+
+The individual workflows also remain manually runnable for diagnostics.
+The shared workflow has read-only repository permissions: it cannot publish
+releases or create tags. The combined manifest explicitly disallows official
+publication; this is a CI artifact for review, not an official release.
+Automated evidence checks do not replace manual license review or real
+Windows 11 user-session tests. Windows binaries are unsigned. The Bitdefender
+Atc4.Detection report for the renderer has been submitted for vendor review;
+do not bypass antivirus protection. Any vendor response must be matched to the
+exact sample hash. The existing Linux release remains unchanged.
+
 ## Next stages
-- MS09.5: Windows release packaging CI; no publishing without successful checks.
-- MS09.6: Live Windows 11 two-monitor and installer acceptance tests.
-- MS09.7: Release v0.2.0 for Linux x64 and Windows x64.
+- MS09.6: Complete live Windows 11 two-monitor and installer acceptance tests,
+  including the native idle launch and configuration dialog.
+- MS09.6a: Resolve the antivirus vendor review and verify the accepted binary.
+- MS09.7: Release v0.2.0 for Linux x64 and Windows x64 only after manual license
+  review, acceptance checks and explicit maintainer approval.

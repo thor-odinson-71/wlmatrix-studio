@@ -11,9 +11,17 @@ perfiles, un icono de bandeja opcional, gestión del servicio y máscaras de
 imágenes o texto. La interfaz Avalonia/.NET está disponible en alemán, inglés
 y español. Diseñado para GNOME con Wayland. **No es un bloqueador de pantalla**.
 
-## Instalación
+## Windows 11 x64 (estado de desarrollo)
 
-Cuando se publique la primera versión binaria verificada, descargue el
+La rama de desarrollo contiene un renderizador nativo para Windows, Studio y
+un instalador de usuario sin firma. La CI común compila ambas plataformas desde
+el mismo commit. Las pruebas de aceptación de Windows y la revisión del
+antivirus siguen pendientes; los candidatos de CI no son versiones oficiales.
+Consulte [MS09](studio/MS09_README.md).
+
+## Instalación en Linux
+
+Para una versión binaria publicada, descargue el
 archivo correspondiente y su suma SHA-256 de la
 [página de versiones](https://github.com/thor-odinson-71/wlmatrix-studio/releases).
 Compruebe el archivo y extráigalo. En el directorio extraído ejecute:
@@ -26,7 +34,7 @@ No necesita Rust, el SDK de .NET ni un entorno de ejecución .NET separado
 para el paquete binario. Requiere Python 3, systemd de usuario, gdbus, flock
 y las bibliotecas nativas de Linux. No utiliza sudo.
 
-Antes de la primera publicación binaria, puede instalar desde el código
+Como alternativa, puede instalar desde el código
 fuente con Rust/Cargo, el SDK de .NET 10 y las bibliotecas de desarrollo de
 Linux:
 

@@ -11,9 +11,16 @@ Dienstverwaltung, Bild- und Textmasken sowie deutscher, englischer und
 spanischer Sprachwahl erweitert. Das Projekt richtet sich an GNOME unter
 Wayland. Es ist **kein Sperrbildschirm**.
 
-## Installation
+## Windows 11 x64 (Entwicklungsstand)
 
-Sobald ein geprüftes Binärrelease veröffentlicht ist, das passende Archiv
+Der Entwicklungsbranch enthält einen nativen Windows-Renderer, das Studio und
+einen unsignierten Benutzerinstaller. Die gemeinsame CI erstellt beide
+Plattformen aus demselben Commit. Windows-Abnahme und Virenschutzprüfung stehen
+noch aus; CI-Kandidaten sind keine offiziellen Releases. Siehe [MS09](studio/MS09_README.md).
+
+## Installation unter Linux
+
+Für ein veröffentlichtes Binärrelease das passende Archiv
 und die SHA-256-Prüfsumme auf der [Release-Seite](https://github.com/thor-odinson-71/wlmatrix-studio/releases)
 herunterladen. Nach Prüfung des Archivs entpacken und im entpackten
 Verzeichnis ausführen:
@@ -26,7 +33,7 @@ Das Binärpaket benötigt Python 3, systemd-Benutzerdienst, gdbus, flock und die
 üblichen nativen Linux-Bibliotheken, aber weder Cargo noch .NET-SDK oder
 eine separate .NET-Laufzeit. Der Installer verwendet kein sudo.
 
-Bis zur Freigabe des ersten Binärreleases kann aus dem Quellcode mit
+Alternativ kann aus dem Quellcode mit
 Rust/Cargo, .NET 10 SDK und den Linux-Entwicklungsbibliotheken installiert
 werden:
 

@@ -1,18 +1,11 @@
 name: Windows x64 build and tests
 
 on:
-  push:
-    branches: ['**']
-  pull_request:
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   windows:
@@ -22,6 +15,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: '1.101.0'
@@ -62,6 +56,8 @@ jobs:
         run: python studio/verify_windows_studio.py win-publish/MatrixStudio.Desktop.exe
       - name: Windows payload receipt tests
         run: python -m unittest discover -s studio -p 'test_windows_payload.py' -v
+      - name: Common release gate tests
+        run: python -m unittest discover -s studio -p 'test_release_candidate.py' -v
       - name: Stage Windows package and collect dependency evidence
         run: python studio/windows/prepare_payload.py win-publish win-staging
       - name: Compile the per-user Windows installer
@@ -85,29 +81,25 @@ jobs:
             win-staging/payload/credits/THIRD_PARTY_NOTICES.md
             win-staging/payload/credits/INSTALLER_CREDITS.md
             win-staging/payload/credits/LICENSE.innosetup
+            win-staging/payload-manifest.txt
           if-no-files-found: error
-      - name: Check Windows license evidence before sharing binaries
-        id: evidence
-        shell: pwsh
-        run: |
-          $inventory = Get-Content win-staging/payload/credits/third-party-licenses/inventory.json -Raw | ConvertFrom-Json
-          $gaps = @($inventory.packages | Where-Object { $_.review.Count -gt 0 })
-          if ($gaps.Count -gt 0) {
-            Write-Host "Windows license evidence needs review before candidate distribution: $($gaps.Count) entries"
-            "complete=false" >> $env:GITHUB_OUTPUT
-          } else {
-            "complete=true" >> $env:GITHUB_OUTPUT
-          }
-      - name: Record installer checksum
-        if: steps.evidence.outputs.complete == 'true'
+          overwrite: true
+      - name: Record installer checksum and collect release evidence
         shell: pwsh
         run: |
           $hash = (Get-FileHash win-installer/MatrixStudio-windows-x64-Setup.exe -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  MatrixStudio-windows-x64-Setup.exe" | Set-Content -Encoding ascii win-installer/SHA256SUMS
+          Copy-Item win-staging/payload/credits/third-party-licenses/inventory.json win-installer/THIRD_PARTY_INVENTORY.json
+          Copy-Item win-staging/payload/credits/THIRD_PARTY_NOTICES.md win-installer/
+          Copy-Item win-staging/payload/credits/INSTALLER_CREDITS.md win-installer/
+          Copy-Item win-staging/payload/credits/LICENSE.innosetup win-installer/
+          Copy-Item win-staging/payload-manifest.txt win-installer/
+      - name: Verify and stamp Windows release input
+        run: python studio/release_candidate.py stamp win-x64 win-installer
       - name: Upload verified unsigned developer candidate
-        if: steps.evidence.outputs.complete == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: wlmatrix-studio-windows-x64-dev
           path: win-installer/
           if-no-files-found: error
+          overwrite: true

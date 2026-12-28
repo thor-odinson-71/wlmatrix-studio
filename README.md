@@ -19,10 +19,16 @@ with Mutter idle detection. It is a visual screensaver, **not a screen locker**.
 - Independent controls for the user idle service and its login activation.
 - German, English and Spanish UI. Changes to the Studio language take effect after a full restart.
 
-## Install
+## Windows 11 x64 (development status)
 
-The first binary release is prepared by the Linux CI workflow. Until a release
-has been reviewed and published, use the source installation below. Build
+The development branch contains native Windows rendering, Studio and an unsigned
+per-user installer. The common CI workflow builds both platforms from the same
+commit. Windows acceptance and antivirus vendor review are still pending; CI
+candidates are not official releases. See the [MS09 development notes](studio/MS09_README.md).
+
+## Install on Linux
+
+Use a published Linux binary release or the source installation below. Build
 artifacts and release candidates are not automatically published.
 
 ### From a published binary release
