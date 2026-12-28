@@ -1,4 +1,8 @@
 ; MS09.4 Windows 11 x64 developer offer. No system-wide changes.
+; Use the actual compiler-reported version, not ISCC.exe's PE resource.
+#if Ver < EncodeVer(6, 7, 1, 0) || Ver >= EncodeVer(6, 7, 2, 0)
+  #error Inno Setup 6.7.1 is required to match the included installer license evidence.
+#endif
 #ifndef Staging
   #error Staging directory is required
 #endif
