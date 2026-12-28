@@ -97,6 +97,21 @@ def main():
                               timeout=15).returncode == 0
         print("Fresh per-user install, registered application, Start Menu and actual executables verified")
 
+        # The installed Studio owns its activity mutex; setup must refuse an
+        # active application without forcibly closing it.
+        running = subprocess.Popen([str(ROOT / "MatrixStudio.Desktop.exe"), "--background"])
+        try:
+            time.sleep(4)
+            assert running.poll() is None, "Installed Studio did not remain running"
+            execute(installer, "running-studio", expected_success=False)
+            assert running.poll() is None, "Setup stopped a running Studio"
+            verify_receipt(ROOT)
+            print("Running installed Studio prevented update without forced shutdown")
+        finally:
+            if running.poll() is None:
+                running.kill()
+                running.wait(timeout=10)
+
         # Refuse changes to owned files. No forced process or registry changes.
         owned = ROOT / "matrix-studio.ico"
         before = owned.read_bytes()

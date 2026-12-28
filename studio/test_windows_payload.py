@@ -20,7 +20,7 @@ class WindowsPayloadTests(unittest.TestCase):
 
     def test_dangerous_paths(self):
         for name in (r"C:\file", r"..\file", "CON.txt", "payload-manifest.txt",
-                     "unins000.exe", "foo.", "foo ", "x:y", "a|b", "LPT2", "NUL.abc"):
+                     "unins000.exe", "payload-manifest.txt.new", "foo.", "foo ", "x:y", "a|b", "LPT2", "NUL.abc"):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 safe_relative(PureWindowsPath(name))
 

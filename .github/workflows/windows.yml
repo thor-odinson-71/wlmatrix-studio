@@ -69,6 +69,10 @@ jobs:
         run: |
           $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
           if (!(Test-Path $iscc)) { throw "Inno Setup 6 is required on the Windows runner" }
+          $version = (Get-Item $iscc).VersionInfo
+          if (($version.FileMajorPart -ne 6) -or ($version.FileMinorPart -ne 7) -or ($version.FileBuildPart -ne 1)) {
+            throw "Inno Setup 6.7.1 is required to match the included installer license evidence: $($version.FileVersion)"
+          }
           $staging = (Resolve-Path win-staging).Path
           $out = Join-Path (Get-Location).Path 'win-installer'
           & $iscc "/DStaging=$staging" "/DOutput=$out" "studio/windows/MatrixStudio.iss"
@@ -83,6 +87,8 @@ jobs:
           path: |
             win-staging/payload/credits/third-party-licenses/inventory.json
             win-staging/payload/credits/THIRD_PARTY_NOTICES.md
+            win-staging/payload/credits/INSTALLER_CREDITS.md
+            win-staging/payload/credits/LICENSE.innosetup
           if-no-files-found: error
       - name: Check Windows license evidence before sharing binaries
         id: evidence

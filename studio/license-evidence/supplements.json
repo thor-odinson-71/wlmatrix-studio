@@ -316,5 +316,24 @@
       }
     ],
     "note": "Rust toolchain source release matching rustc version."
+  },
+  {
+    "ecosystem": "nuget",
+    "name": "Microsoft.NETCore.App.Host.win-x64",
+    "version": "10.0.16",
+    "license": "MIT",
+    "documents": [
+      {
+        "file": "dotnet-runtime-10.0.16/LICENSE.TXT",
+        "source": "https://github.com/dotnet/runtime/blob/v10.0.16/LICENSE.TXT",
+        "blob": "984713a49622a96da110443c15477613bc12656b"
+      },
+      {
+        "file": "dotnet-runtime-10.0.16/THIRD-PARTY-NOTICES.TXT",
+        "source": "https://github.com/dotnet/runtime/blob/v10.0.16/THIRD-PARTY-NOTICES.TXT",
+        "blob": "349f4103573f6f48d7c5af2da43c3047fc3faa70"
+      }
+    ],
+    "note": "Native Windows x64 host pack; original .NET Runtime license and notices from exact v10.0.16 upstream release."
   }
 ]

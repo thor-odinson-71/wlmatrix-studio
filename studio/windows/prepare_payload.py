@@ -25,7 +25,7 @@ def safe_relative(relative):
                 or not re.fullmatch(r"[A-Za-z0-9._+() @-]+", part)
                 or re.fullmatch(r"(?i)(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?", part)):
             raise ValueError(f"Unsupported Windows payload path: {relative}")
-    if parts[0].lower() == RECEIPT or parts[0].lower().startswith("unins"):
+    if parts[0].lower() in (RECEIPT, RECEIPT + ".new") or parts[0].lower().startswith("unins"):
         raise ValueError(f"Reserved installer path: {relative}")
     return "\\".join(parts)
 
@@ -66,6 +66,20 @@ def prepare(publish, staging):
     shutil.copytree(publish, payload)
     shutil.copytree(STUDIO / "credits", payload / "credits")
     shutil.copyfile(ROOT / "NOTICE.md", payload / "credits/NOTICE.md")
+    # Retain exact upstream licensing of the installer compiler, separately
+    # from the Rust/.NET runtime inventory. The CI compiler version is pinned.
+    inno_license = STUDIO / "license-evidence/inno-setup-6.7.1/LICENSE.TXT"
+    data = inno_license.read_bytes()
+    blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\x00" + data).hexdigest()
+    if blob != "ac4dfe9e6543a360c5422b6f1fb88075e8b6073d":
+        raise ValueError("Inno Setup license evidence hash mismatch")
+    (payload / "credits/LICENSE.innosetup").write_bytes(data)
+    (payload / "credits/INSTALLER_CREDITS.md").write_text(
+        "# Windows installer\n\n"
+        "Built with Inno Setup 6.7.1 by Jordan Russell and Martijn Laan.\n"
+        "https://jrsoftware.org/\n"
+        "Source license: https://github.com/jrsoftware/issrc/blob/is-6_7_1/license.txt\n",
+        encoding="utf-8")
     icon_source = STUDIO / "src/MatrixStudio.Desktop/Integration/StudioTrayIcon.cs"
     match = re.search(r'Convert\.FromBase64String\("([A-Za-z0-9+/=]+)"\)', icon_source.read_text(encoding="utf-8"))
     if not match:

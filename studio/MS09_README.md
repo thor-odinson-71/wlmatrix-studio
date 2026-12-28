@@ -100,14 +100,14 @@ Reference: [Microsoft Run and RunOnce keys](https://learn.microsoft.com/en-us/wi
 
 ## MS09.4: Per-user Windows installer
 
-Developer builds use Inno Setup 6, Windows 11 x64 and the self-contained
+Developer builds use Inno Setup 6.7.1 (Jordan Russell and Martijn Laan), Windows 11 x64 and the self-contained
 .NET publish. The installer uses a fixed directory under
 `%LOCALAPPDATA%\Programs\Matrix Screensaver Studio` (no administrator rights
 requested), creates a Start Menu entry and registers the uninstaller in
 Installed Apps. It does not activate the screen saver or login startup.
 
 - The staged payload contains a SHA-256 receipt, upstream/Studio attribution,
-  and dependency evidence for the actual Windows RID. The installer validates
+  and dependency evidence for the actual Windows RID, plus exact upstream Inno Setup licensing and attribution. The installer validates
   existing receipts and files, refuses unmanaged locations and occupied
   conflicting paths, and retains verified copies under
   `%LOCALAPPDATA%\MatrixStudio\installer-backups` before updating.
@@ -129,7 +129,7 @@ Installed Apps. It does not activate the screen saver or login startup.
 
 Windows CI compiles and exercises a real silent installation, reinstallation,
 backup and uninstallation in its disposable runner account. It checks refusal
-of an unmanaged directory and a modified owned file, exact Run ownership,
+of an unmanaged directory, a running Studio and a modified owned file, exact Run ownership,
 and retention of unrelated files. The dependency inventory is uploaded for
 review. A candidate binary is uploaded only after the inventory has no review
 flags and the installation tests have passed. Full license review and real

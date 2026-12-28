@@ -128,7 +128,7 @@ begin
     Require(Pos(Line[I], Hex) > 0, 'Receipt SHA-256');
   Result := Copy(Line, 66, Length(Line) - 65);
   Base := Lowercase(Result);
-  Require((Base <> '{#Receipt}') and (Copy(Base, 1, 5) <> 'unins'), Result);
+  Require((Base <> '{#Receipt}') and (Base <> '{#Receipt}.new') and (Copy(Base, 1, 5) <> 'unins'), Result);
   Part := '';
   for I := 1 to Length(Result) + 1 do begin
     if I > Length(Result) then J := 0
