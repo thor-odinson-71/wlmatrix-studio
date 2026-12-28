@@ -36,6 +36,8 @@ mod multimonitor;
 mod preview_stream;
 #[cfg(any(windows, test))]
 mod win_scr;
+#[cfg(windows)]
+mod win_fullscreen_lock;
 use multimonitor::{FullscreenApp, MonitorMode};
 
 // Monospace font *family names* we prefer, in order. We query these against the
@@ -1634,6 +1636,17 @@ fn main() {
 
 /// Run the screensaver fullscreen until any input dismisses it.
 fn run_fullscreen(cfg: &Config) {
+    // All Windows fullscreen launches meet here (native /s, manual start and
+    // draft preview). Embedded/pipe previews do not acquire this guard.
+    #[cfg(windows)]
+    let _fullscreen_guard = match win_fullscreen_lock::FullscreenGuard::acquire() {
+        Ok(Some(guard)) => guard,
+        Ok(None) => {
+            eprintln!("wlmatrix: a fullscreen renderer is already running in this session");
+            std::process::exit(win_fullscreen_lock::ALREADY_RUNNING_EXIT);
+        }
+        Err(err) => die(&format!("fullscreen guard: {err}")),
+    };
     let event_loop = EventLoop::new().expect("event loop");
     event_loop.set_control_flow(ControlFlow::Poll);
     let mut app = FullscreenApp::new(cfg);

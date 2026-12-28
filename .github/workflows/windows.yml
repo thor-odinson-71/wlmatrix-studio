@@ -54,6 +54,9 @@ jobs:
           python studio/verify_preview_stream.py win-publish/wlmatrix.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python studio/verify_preview_stream.py win-publish/wlmatrix.scr
-      - name: Verify native screen saver thumbnail lifecycle
+      - name: Verify native screen saver and fullscreen exclusion
         timeout-minutes: 3
         run: python studio/verify_windows_screensaver.py win-publish/wlmatrix.scr
+      - name: Verify real Studio background and window lifecycle
+        timeout-minutes: 3
+        run: python studio/verify_windows_studio.py win-publish/MatrixStudio.Desktop.exe

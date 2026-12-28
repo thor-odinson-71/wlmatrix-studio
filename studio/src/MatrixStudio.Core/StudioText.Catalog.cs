@@ -312,7 +312,18 @@ public static partial class StudioText
             ["Windows verwaltet Wartezeit, Aktivierung und Kennwortschutz. Wähle Matrix nur aus einem dauerhaften Installationsordner aus."] = ("Windows manages the wait time, activation and password protection. Select Matrix only from a permanent installation folder.", "Windows gestiona el tiempo de espera, la activación y la protección con contraseña. Selecciona Matrix solo desde una carpeta de instalación permanente."),
             ["Die Windows-Bildschirmschonerdatei fehlt."] = ("The Windows screen saver file is missing.", "Falta el archivo del protector de pantalla de Windows."),
             ["Die Windows-Bildschirmschonereinstellungen konnten nicht geöffnet werden."] = ("Windows screen saver settings could not be opened.", "No se pudo abrir la configuración del protector de pantalla de Windows."),
-            ["Windows-Bildschirmschonereinstellungen: "] = ("Windows screen saver settings: ", "Configuración del protector de pantalla de Windows: "),
+            ["Windows-Bildschirmschonereinstellungen: "] = ("Windows screen saver settings: ", "Configuración del protector de pantalla de Windows:"),
+            ["Ein fremder Windows-Autostarteintrag bleibt unverändert."] = ("An unrelated Windows startup entry will not be modified.", "No se modificará una entrada de inicio de Windows ajena."),
+            ["Windows-Autostarteintrag konnte nicht geöffnet werden."] = ("Windows startup entry could not be opened.", "No se pudo abrir la entrada de inicio de Windows."),
+            ["Der Windows-Launcherpfad ist für den Autostart ungeeignet."] = ("The Windows launcher path is not suitable for startup.", "La ruta del lanzador de Windows no es adecuada para el inicio automático."),
+            ["Der Windows-Launcherpfad ist für den Autostart zu lang."] = ("The Windows launcher path is too long for startup.", "La ruta del lanzador de Windows es demasiado larga para el inicio automático."),
+            ["Der sofortige Start ist für Ubuntu und Windows vorgesehen."] = ("Immediate start is supported on Ubuntu and Windows.", "El inicio inmediato es compatible con Ubuntu y Windows."),
+            ["Windows kann den Autostarteintrag separat deaktivieren."] = ("Windows can disable the startup entry separately.", "Windows puede desactivar la entrada de inicio por separado."),
+            ["Studio startet nicht automatisch. Der Windows-Bildschirmschoner ist davon unabhängig."] = ("Studio does not start automatically. The Windows screen saver is independent of it.", "Studio no se inicia automáticamente. El protector de pantalla de Windows es independiente."),
+            ["Windows-Autostarteintrag angelegt."] = ("Windows startup entry created.", "Entrada de inicio de Windows creada."),
+            ["Windows-Autostarteintrag entfernt."] = ("Windows startup entry removed.", "Entrada de inicio de Windows eliminada."),
+            ["Windows-Autostarteintrag vorhanden (Tray-Start)."] = ("Windows startup entry registered (tray start).", "Entrada de inicio de Windows registrada (inicio en bandeja)."),
+            ["Windows-Autostarteintrag vorhanden (Fensterstart)."] = ("Windows startup entry registered (window start).", "Entrada de inicio de Windows registrada (inicio con ventana)."),
         };
 
     public static string TextVollbildvorschau_7ff5351e => T("Vollbildvorschau");
@@ -609,4 +620,15 @@ public static partial class StudioText
     public static string TextDieWindowsBildschirmschonerdateiFehlt_05511cbf => T("Die Windows-Bildschirmschonerdatei fehlt.");
     public static string TextDieWindowsBildschirmschonereinstellungenKonntenNicht_c4455c5e => T("Die Windows-Bildschirmschonereinstellungen konnten nicht geöffnet werden.");
     public static string TextWindowsBildschirmschonereinstellungen_bd8e10a6 => T("Windows-Bildschirmschonereinstellungen: ");
+    public static string TextEinFremderWindowsAutostarteintragBleibt_ff5eb1b3 => T("Ein fremder Windows-Autostarteintrag bleibt unverändert.");
+    public static string TextWindowsAutostarteintragKonnteNichtGe_84d7317a => T("Windows-Autostarteintrag konnte nicht geöffnet werden.");
+    public static string TextDerWindowsLauncherpfadIstF_fd0fb84c => T("Der Windows-Launcherpfad ist für den Autostart ungeeignet.");
+    public static string TextDerWindowsLauncherpfadIstF_6bd3c5ed => T("Der Windows-Launcherpfad ist für den Autostart zu lang.");
+    public static string TextDerSofortigeStartIstF_8d3f4403 => T("Der sofortige Start ist für Ubuntu und Windows vorgesehen.");
+    public static string TextWindowsKannDenAutostarteintragSeparat_cd942598 => T("Windows kann den Autostarteintrag separat deaktivieren.");
+    public static string TextStudioStartetNichtAutomatischDer_c2d020b4 => T("Studio startet nicht automatisch. Der Windows-Bildschirmschoner ist davon unabhängig.");
+    public static string TextWindowsAutostarteintragAngelegt_7953722c => T("Windows-Autostarteintrag angelegt.");
+    public static string TextWindowsAutostarteintragEntfernt_1756dd98 => T("Windows-Autostarteintrag entfernt.");
+    public static string TextWindowsAutostarteintragVorhandenTrayStart_621b98f3 => T("Windows-Autostarteintrag vorhanden (Tray-Start).");
+    public static string TextWindowsAutostarteintragVorhandenFensterstart_188fd232 => T("Windows-Autostarteintrag vorhanden (Fensterstart).");
 }

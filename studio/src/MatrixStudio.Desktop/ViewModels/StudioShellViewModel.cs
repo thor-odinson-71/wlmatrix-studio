@@ -65,8 +65,13 @@ public sealed partial class StudioShellViewModel : ObservableObject
         : StudioText.T("Tray ausgeblendet. Schließen beendet Studio.");
     public string AutostartStatus => _autostart is null ? "" : !_autostartKnown ? StudioText.T("Autostart konnte nicht ermittelt werden.")
         : !_autostart.LauncherExists ? StudioText.T("Eigenständigen Studio-Launcher zuerst installieren.")
-        : _autostartEnabled ? (_trayEnabled && _trayAvailable ? StudioText.T("Studio startet bei der Anmeldung im Tray.")
-            : StudioText.T("Studio startet bei der Anmeldung als Fenster."))
+        : _autostartEnabled ? (SupportsWindowsScreensaver
+            ? (_trayEnabled && _trayAvailable ? StudioText.T("Windows-Autostarteintrag vorhanden (Tray-Start).")
+                : StudioText.T("Windows-Autostarteintrag vorhanden (Fensterstart)."))
+                + " " + StudioText.T("Windows kann den Autostarteintrag separat deaktivieren.")
+            : (_trayEnabled && _trayAvailable ? StudioText.T("Studio startet bei der Anmeldung im Tray.")
+                : StudioText.T("Studio startet bei der Anmeldung als Fenster.")))
+        : SupportsWindowsScreensaver ? StudioText.T("Studio startet nicht automatisch. Der Windows-Bildschirmschoner ist davon unabhängig.")
         : StudioText.T("Studio startet nicht automatisch. Der Idle-Dienst ist davon unabhängig.");
 
     public bool TrayEnabled
@@ -103,7 +108,9 @@ public sealed partial class StudioShellViewModel : ObservableObject
             {
                 _autostart.SetEnabled(value);
                 _autostartEnabled = _autostart.IsEnabled();
-                Message = value ? StudioText.T("Studio-Autostart aktiviert.") : StudioText.T("Studio-Autostart deaktiviert.");
+                Message = SupportsWindowsScreensaver
+                    ? (value ? StudioText.T("Windows-Autostarteintrag angelegt.") : StudioText.T("Windows-Autostarteintrag entfernt."))
+                    : (value ? StudioText.T("Studio-Autostart aktiviert.") : StudioText.T("Studio-Autostart deaktiviert."));
             }
             catch (Exception ex) { Message = StudioText.T("Studio-Autostart fehlgeschlagen: ") + ex.Message; }
             NotifyAutostart();

@@ -36,7 +36,7 @@ The Windows developer publish contains both `wlmatrix.exe` (Studio renderer)
 and `wlmatrix.scr` (the same native GUI executable under the Windows screen saver
 extension). Keep both beside `MatrixStudio.Desktop.exe` in a permanent,
 user-controlled directory. No elevated install, Windows system folder copy,
-registry modification by Studio, or idle daemon is needed.
+direct modification of Windows screen saver settings by Studio, or idle daemon is needed.
 
 - Native `/s`: fullscreen, using the saved monitor mode and normal input dismissal.
 - Native `/c`, `/c:<hwnd>` or a bare `.scr`: opens the packaged sibling Studio;
@@ -68,9 +68,37 @@ CI checks the native argument parser, .scr preview pipe, and a real Win32
 thumbnail parent/resize/destroy lifecycle; an actual Windows 11 user-session
 test is still required.
 
-## Next stages
+## MS09.3: Windows tray, explicit login start, fullscreen exclusion
 
-- MS09.3: Windows tray and optional Studio autostart; active screensaver start and preview lifecycle.
+- Studio uses Avalonia's native Windows notification-area icon and menu, with an
+  ICO image derived from the existing Studio icon. Linux service actions are not
+  present on Windows; the menu includes saved profiles, immediate start, Windows
+  screen saver settings, Studio autostart, hide icon, open Studio and exit.
+- Close or minimize hides the Studio only while its tray is enabled. Disabling
+  the icon restores an accessible window; without a tray the window closes
+  normally. A second launch (including the native /c settings request) opens
+  the existing instance.
+- Studio login start is opt-in. The checkbox manages only the REG_SZ value
+  MatrixScreensaverStudio under HKCU\Software\Microsoft\Windows\CurrentVersion\Run,
+  with the quoted absolute Studio apphost followed by --background. It refuses
+  foreign values, refuses absent launchers, and removes only its own matching
+  entry. Use a permanent installation directory before enabling it. Windows
+  can independently disable startup programs; the Studio does not touch
+  StartupApproved, machine-wide keys, screen saver settings or policies.
+- Immediate start uses the saved config, never the dirty editor draft. A
+  session-local Win32 mutex handle shared by the new .exe and .scr protects
+  all fullscreen starts. Conflicting launches return exit code 75. Embedded
+  thumbnails and headless live previews are independent. Linux retains flock.
+- CI tests command quoting and ownership, using only disposable registry
+  subkeys, and verifies native fullscreen exclusion across processes.
+  The actual packaged Studio is also launched in the disposable Windows
+  runner to test hidden startup, /c reopening, close/minimize and restoration.
+  Real notification-area clicks, login after reboot, operating-system startup
+  disablement and two-display behavior remain Windows 11 acceptance tests.
+
+Reference: [Microsoft Run and RunOnce keys](https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys).
+
+## Next stages
 - MS09.4: User-local installer/uninstaller, receipts, backups and Windows dependency license evidence.
 - MS09.5: Windows release packaging CI; no publishing without successful checks.
 - MS09.6: Live Windows 11 two-monitor and installer acceptance tests.

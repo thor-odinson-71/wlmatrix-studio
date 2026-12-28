@@ -3,7 +3,8 @@ using System.Diagnostics;
 namespace MatrixStudio.Core;
 
 /// <summary>Launches the saved configuration, not the editor draft. The
-/// cooperatively updated idle daemon uses the identical per-user flock lock.</summary>
+/// Linux idle daemon uses the identical per-user flock lock. On Windows the
+/// renderer owns a session-local fullscreen guard shared with the native .scr.</summary>
 public sealed class ImmediateScreensaverService
 {
     public const string DaemonMarker = "# WLMatrix MS05.2 renderer-lock-v1";
@@ -28,17 +29,27 @@ public sealed class ImmediateScreensaverService
         return info;
     }
 
+    public static bool IsSupported => OperatingSystem.IsLinux() || OperatingSystem.IsWindows();
+
+    public static ProcessStartInfo CreateWindowsStartInfo(string renderer, string configPath, string home)
+        => PreviewService.CreateStartInfo(renderer, configPath, home);
+
     public async Task<PreviewResult> RunAsync(string configPath, CancellationToken token)
     {
-        if (!OperatingSystem.IsLinux()) throw new PlatformNotSupportedException(StudioText.T("Der sofortige Start ist für Ubuntu vorgesehen."));
+        if (!IsSupported) throw new PlatformNotSupportedException(StudioText.T("Der sofortige Start ist für Ubuntu und Windows vorgesehen."));
         token.ThrowIfCancellationRequested();
         string home = StudioPaths.Home;
-        string daemon = Path.Combine(home, ".local", "bin", "wl-screensaver");
-        if (!File.Exists(daemon) || !File.ReadLines(daemon).Any(line => line == DaemonMarker))
-            throw new InvalidOperationException(StudioText.T("Bitte zuerst den MS05.2-Idle-Daemon installieren. Der Sofortstart ist sonst nicht gegen Doppelstarts geschützt."));
-        Directory.CreateDirectory(Path.GetDirectoryName(LockPath(home))!);
+        if (OperatingSystem.IsLinux())
+        {
+            string daemon = Path.Combine(home, ".local", "bin", "wl-screensaver");
+            if (!File.Exists(daemon) || !File.ReadLines(daemon).Any(line => line == DaemonMarker))
+                throw new InvalidOperationException(StudioText.T("Bitte zuerst den MS05.2-Idle-Daemon installieren. Der Sofortstart ist sonst nicht gegen Doppelstarts geschützt."));
+            Directory.CreateDirectory(Path.GetDirectoryName(LockPath(home))!);
+        }
         string renderer = StudioPaths.FindRenderer() ?? throw new FileNotFoundException(StudioText.T("wlmatrix wurde nicht gefunden."));
-        using var process = new Process { StartInfo = CreateStartInfo(renderer, configPath, home) };
+        var info = OperatingSystem.IsWindows() ? CreateWindowsStartInfo(renderer, configPath, home)
+            : CreateStartInfo(renderer, configPath, home);
+        using var process = new Process { StartInfo = info };
         if (!process.Start()) throw new InvalidOperationException(StudioText.T("wlmatrix konnte nicht gestartet werden."));
         Task<string> stdout = process.StandardOutput.ReadToEndAsync();
         Task<string> stderr = process.StandardError.ReadToEndAsync();

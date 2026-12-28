@@ -44,6 +44,7 @@ public sealed partial class MainViewModel : ObservableObject
     public IReadOnlyList<string> CharsetOptions { get; } = [.. ColorCatalog.Charsets.Select(code => StudioText.CharsetLabel(code)), Custom];
     // Until the native Windows integration is connected, do not expose Linux-only controls.
     public bool SupportsLinuxIdleService => StudioPaths.SupportsLinuxIdleService;
+    public bool SupportsImmediateStart => ImmediateScreensaverService.IsSupported;
     public bool CanEdit => !IsBusy;
     public bool CanSave => !IsBusy && !HasValidationError && _snapshot is not null;
     public bool CanPreview => !IsBusy && !HasValidationError;
@@ -257,6 +258,7 @@ public sealed partial class MainViewModel : ObservableObject
             PreviewOutput = result.Output;
             StatusMessage = result.Cancelled ? StudioText.T("Vorschau beendet.")
                 : result.TimedOut ? StudioText.T("Vorschau nach 60 Sekunden beendet.")
+                : OperatingSystem.IsWindows() && result.ExitCode == ImmediateScreensaverService.AlreadyRunningExitCode ? StudioText.T("Der Screensaver läuft bereits.")
                 : result.ExitCode == 0 ? StudioText.T("Vorschau beendet. Konfiguration blieb unverändert.")
                 : StudioText.F($"Vorschau mit Fehlercode {result.ExitCode} beendet. Details siehe Ausgabe.");
         }

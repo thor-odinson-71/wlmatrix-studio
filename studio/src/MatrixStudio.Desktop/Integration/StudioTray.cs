@@ -41,7 +41,13 @@ internal sealed class StudioTray
         _service = service;
         _shell = shell;
         _showWindow = showWindow;
-        _studioAutostart = Item(StudioText.T("Studio-Autostart aktivieren"), () => { if (_shell.CanChangeAutostart) _shell.AutostartEnabled = !_shell.AutostartEnabled; });
+        _studioAutostart = Item(StudioText.T("Studio-Autostart aktivieren"), () =>
+        {
+            if (!_shell.CanChangeAutostart) return;
+            bool desired = !_shell.AutostartEnabled;
+            _shell.AutostartEnabled = desired;
+            if (_shell.AutostartEnabled != desired) ShowWindow();
+        });
         _hideTray = Item(StudioText.T("Tray-Symbol ausblenden"), () => { if (_shell.CanChangeTray) _shell.TrayEnabled = false; });
         _startNow = Item(StudioText.T("Jetzt starten"), () => { if (_vm.CanEdit) _vm.StartActiveScreensaverCommand.Execute(null); });
         _startService = Item(StudioText.T("Dienst starten"), () => { if (_vm.CanEdit && _service.CanStart) _service.StartCommand.Execute(null); });
@@ -53,10 +59,15 @@ internal sealed class StudioTray
         menu.Items.Add(_status);
         menu.Items.Add(new NativeMenuItemSeparator());
         menu.Items.Add(_startNow);
-        menu.Items.Add(_startService);
-        menu.Items.Add(_stopService);
-        menu.Items.Add(_restartService);
-        menu.Items.Add(_autostart);
+        if (StudioPaths.SupportsLinuxIdleService)
+        {
+            menu.Items.Add(_startService);
+            menu.Items.Add(_stopService);
+            menu.Items.Add(_restartService);
+            menu.Items.Add(_autostart);
+        }
+        else if (OperatingSystem.IsWindows())
+            menu.Items.Add(Item(StudioText.T("Windows-Einstellungen öffnen"), WindowsScreensaver.OpenSettings));
         menu.Items.Add(new NativeMenuItemSeparator());
         menu.Items.Add(_profiles);
         menu.Items.Add(new NativeMenuItemSeparator());
@@ -80,7 +91,7 @@ internal sealed class StudioTray
     public static StudioTray? Attach(Application app, MainWindow window, MainViewModel vm,
         StudioShellViewModel shell, Action showWindow, Action requestExit)
     {
-        if (!StudioPaths.SupportsLinuxIdleService) return null;
+        if (!StudioPaths.SupportsInstanceGate) return null;
         StudioTray? tray = null;
         try
         {
@@ -140,7 +151,9 @@ internal sealed class StudioTray
     private void RefreshMenu()
     {
         if (_disposed) return;
-        _status.Header = StudioText.T("Dienst: ") + _service.RuntimeText + StudioText.T(" · Autostart: ") + _service.AutostartText;
+        _status.Header = StudioPaths.SupportsLinuxIdleService
+            ? StudioText.T("Dienst: ") + _service.RuntimeText + StudioText.T(" · Autostart: ") + _service.AutostartText
+            : StudioText.T("Windows-Bildschirmschoner");
         bool editable = _vm.CanEdit;
         _startNow.IsEnabled = editable;
         _startService.IsEnabled = editable && _service.CanStart;
@@ -158,7 +171,8 @@ internal sealed class StudioTray
             item.Header = (_vm.IsActiveTrayProfile(profile) ? "✓ " : "") + profile.Name;
             item.IsEnabled = _vm.CanApplyTrayProfile;
         }
-        _icon.ToolTipText = "Matrix Screensaver · " + _service.RuntimeText;
+        _icon.ToolTipText = StudioPaths.SupportsLinuxIdleService
+            ? "Matrix Screensaver · " + _service.RuntimeText : "Matrix Screensaver Studio";
     }
 
     private void OnChanged(object? sender, PropertyChangedEventArgs e)

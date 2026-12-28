@@ -55,7 +55,7 @@
                 <ComboBox ItemsSource="{Binding MonitorOptions}" SelectedItem="{Binding SelectedMonitor, Mode=TwoWay}" />
               </StackPanel>
               <TextBlock Text="{x:Static loc:StudioText.TextAlleErkanntenMonitoreWerdenStandardm_a09b2dd5}" Classes="muted" />
-              <Button Content="{x:Static loc:StudioText.TextJetztStarten_f67a1e28}" Command="{Binding StartActiveScreensaverCommand}" IsEnabled="{Binding CanEdit}" IsVisible="{Binding SupportsLinuxIdleService}" />
+              <Button Content="{x:Static loc:StudioText.TextJetztStarten_f67a1e28}" Command="{Binding StartActiveScreensaverCommand}" IsEnabled="{Binding CanEdit}" IsVisible="{Binding SupportsImmediateStart}" />
             </StackPanel>
           </Border>
         <Border Classes="panel">
