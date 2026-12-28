@@ -1,0 +1,87 @@
+name: MS09.6a - Bitdefender review sample
+
+on:
+  push:
+    branches: [ms09/antivirus-review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  extract-original:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Fetch and verify the exact original Windows candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $url = 'https://api.github.com/repos/thor-odinson-71/wlmatrix-studio/actions/artifacts/18055859356/zip'
+          curl.exe --fail --silent --show-error --location --header "Authorization: Bearer $env:GH_TOKEN" --header "Accept: application/vnd.github+json" --output candidate.zip $url
+          if ($LASTEXITCODE -ne 0) { throw "Original artifact download failed" }
+          $hash = (Get-FileHash candidate.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -ne '3c6eb1711fb2081b5065d51338b5a3102761eff09b4443b37a3b5655a7b9be79') { throw "Original artifact digest mismatch: $hash" }
+          Expand-Archive -Path candidate.zip -DestinationPath candidate
+          $setup = Join-Path (Resolve-Path candidate).Path 'MatrixStudio-windows-x64-Setup.exe'
+          $hash = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant()
+          $manifestHash = ((Get-Content 'candidate/SHA256SUMS' -Raw).Trim() -split '\s+')[0].ToLowerInvariant()
+          if ($hash -ne '3bf025b41362611bb5e8d4b51eacf0e6fac0472e0ef72ffaacf18b2782358a9c' -or $hash -ne $manifestHash) {
+            throw "Original installer digest mismatch: $hash"
+          }
+          Write-Host "Original archive and installer SHA-256 verified."
+      - name: Extract the original renderer in the disposable CI account
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:LOCALAPPDATA 'Programs\Matrix Screensaver Studio'
+          if (Test-Path -LiteralPath $root) { throw "Expected a clean CI installation directory" }
+          $setup = Join-Path (Resolve-Path candidate).Path 'MatrixStudio-windows-x64-Setup.exe'
+          $process = Start-Process -FilePath $setup -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -PassThru -Wait
+          if ($process.ExitCode -ne 0) { throw "Installer exit code: $($process.ExitCode)" }
+          $exe = Join-Path $root 'wlmatrix.exe'
+          $scr = Join-Path $root 'wlmatrix.scr'
+          $receipt = Get-Content -LiteralPath (Join-Path $root 'payload-manifest.txt')
+          if ($receipt[0] -ne 'MatrixStudio Windows receipt v1') { throw "Unknown receipt format" }
+          $exeHash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $scrHash = (Get-FileHash -LiteralPath $scr -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($exeHash -ne $scrHash) { throw "Renderer and native screen saver differ" }
+          foreach ($name in @('wlmatrix.exe', 'wlmatrix.scr')) {
+            if ($receipt -notcontains "$exeHash|$name") { throw "File not verified by original installer receipt: $name" }
+          }
+          New-Item -ItemType Directory -Path review | Out-Null
+          Copy-Item -LiteralPath $exe -Destination review/wlmatrix.exe
+          if ((Get-Item review/wlmatrix.exe).Length -gt 25000000) { throw "Sample exceeds Bitdefender upload limit" }
+          "$exeHash  wlmatrix.exe" | Set-Content -Encoding ascii review/SHA256SUMS.txt
+          @"
+          Bitdefender Labs analysis sample - DO NOT EXECUTE
+          Detection: Atc4.Detection (Advanced Threat Defense)
+          Original project: https://github.com/AsafSaar/wlmatrix
+          Studio fork: https://github.com/thor-odinson-71/wlmatrix-studio
+          Original build commit: 39fabee86f54d08161a8e7db92de7dcf56cb7e77
+          Original pipeline: https://github.com/thor-odinson-71/wlmatrix-studio/actions/runs/52310528397
+          Original artifact ID: 18055859356
+          Original artifact ZIP SHA-256: 3c6eb1711fb2081b5065d51338b5a3102761eff09b4443b37a3b5655a7b9be79
+          Original setup EXE SHA-256: 3bf025b41362611bb5e8d4b51eacf0e6fac0472e0ef72ffaacf18b2782358a9c
+          Renderer SHA-256: $exeHash
+          Native wlmatrix.scr SHA-256: $scrHash
+
+          The original, checksum-verified installer was run in a disposable Windows
+          CI account to obtain this sample. wlmatrix.exe and wlmatrix.scr have
+          identical bytes and both match the original setup's receipt.
+          This job does not run either renderer or change security settings.
+          Intended for security vendor review, not distribution or installation.
+          "@ | Set-Content -Encoding utf8 review/PROVENANCE.txt
+          Write-Host "Analysis sample verified: $exeHash"
+          Write-Host "Size: $((Get-Item review/wlmatrix.exe).Length) bytes"
+      - name: Upload vendor analysis sample (not a release)
+        uses: actions/upload-artifact@v7
+        with:
+          name: wlmatrix-bitdefender-review-only
+          path: review/
+          retention-days: 7
+          if-no-files-found: error

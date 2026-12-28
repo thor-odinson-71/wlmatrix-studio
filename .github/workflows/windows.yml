@@ -2,7 +2,7 @@ name: Windows x64 build and tests
 
 on:
   push:
-    branches: ['**']
+    branches-ignore: [ms09/antivirus-review]
   pull_request:
     branches: [main]
   workflow_dispatch:

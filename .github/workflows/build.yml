@@ -2,7 +2,7 @@ name: Linux build, tests and release candidate
 
 on:
   push:
-    branches: ['**']
+    branches-ignore: [ms09/antivirus-review]
   pull_request:
     branches: [main]
   workflow_dispatch:
