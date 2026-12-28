@@ -1,78 +1,48 @@
-name: build
-
+name: MS08 independent upstream-contribution verification
 on:
   push:
-    branches: [main]
-    tags: ["v*"]
-  pull_request:
-    branches: [main]
-
-# Allow the tag builds to attach binaries to the GitHub Release.
+    branches: [ms08/upstream-multimonitor-check]
 permissions:
-  contents: write
-
+  contents: read
 jobs:
-  build:
-    name: ${{ matrix.target }}
+  verify:
+    name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { os: ubuntu-latest,  target: x86_64-linux,   ext: "" }
-          - { os: macos-latest,   target: aarch64-macos,  ext: "" }
-          - { os: windows-latest, target: x86_64-windows, ext: ".exe" }
-
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    env:
+      RUSTFLAGS: "-D warnings"
     steps:
-      - uses: actions/checkout@v4
-
-      # winit/softbuffer pull in X11 + Wayland tooling on Linux; macOS and
-      # Windows need nothing beyond the toolchain.
-      - name: Install Linux build deps
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install Linux build dependencies
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
-            libxkbcommon-dev libwayland-dev \
-            libx11-dev libxcursor-dev libxi-dev libxrandr-dev
-
+          sudo apt-get install -y --no-install-recommends libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libfontconfig1-dev fonts-dejavu-core
       - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-
-      - run: cargo build --release --locked
-
-      - name: Stage binary
+      - name: Run unit tests
+        run: cargo test --locked
+      - name: Build release with warnings as errors
+        run: cargo build --release --locked
+      - name: CLI and headless PNG/GIF regression
+        if: runner.os == 'Linux'
         shell: bash
         run: |
-          mkdir -p dist-bin
-          cp "target/release/wlmatrix${{ matrix.ext }}" \
-             "dist-bin/wlmatrix-${{ matrix.target }}${{ matrix.ext }}"
-
-      # Windows: a screensaver is just the .exe renamed to .scr. Ship one so
-      # users can right-click -> Install.
-      - name: Stage .scr (Windows)
-        if: runner.os == 'Windows'
-        shell: bash
-        run: cp "target/release/wlmatrix.exe" "dist-bin/wlmatrix.scr"
-
-      # macOS: also assemble a double-clickable wlmatrix.app (icon + Info.plist)
-      # and zip it with ditto (preserves the bundle layout + exec bits).
-      - name: Build .app bundle (macOS)
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          VERSION="$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)"
-          bash dist/macos/make-app.sh target/release/wlmatrix "$VERSION" dist-bin
-          ( cd dist-bin && ditto -c -k --keepParent wlmatrix.app wlmatrix-macos.app.zip && rm -rf wlmatrix.app )
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: wlmatrix-${{ matrix.target }}
-          path: dist-bin/*
-
-      # On a version tag, attach each platform's binary to the release.
-      - name: Attach to release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist-bin/*
+          exe=target/release/wlmatrix
+          "$exe" --help | grep -- '--monitors'
+          "$exe" --monitors all --version
+          "$exe" --monitors active --version
+          if "$exe" --monitors invalid; then echo 'Invalid mode unexpectedly accepted'; exit 1; else test "$?" -eq 2; fi
+          if "$exe" --monitors; then echo 'Missing mode unexpectedly accepted'; exit 1; else test "$?" -eq 2; fi
+          touch "$RUNNER_TEMP/empty.toml"
+          for mode in all active; do
+            "$exe" --config "$RUNNER_TEMP/empty.toml" --monitors "$mode" --shot "$RUNNER_TEMP/$mode.png"
+            "$exe" --config "$RUNNER_TEMP/empty.toml" --monitors "$mode" --gif "$RUNNER_TEMP/$mode.gif"
+          done
+          cmp "$RUNNER_TEMP/all.png" "$RUNNER_TEMP/active.png"
+          cmp "$RUNNER_TEMP/all.gif" "$RUNNER_TEMP/active.gif"
