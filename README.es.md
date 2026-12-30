@@ -48,6 +48,16 @@ Abra Matrix Screensaver Studio desde el menú de aplicaciones o ejecute
 `~/.local/bin/matrix-studio`. Seleccione el idioma en la sección Studio y
 reinicie completamente la aplicación.
 
+## Varios monitores
+
+Cada pantalla tiene su propia superficie renderizada por la CPU. La carga
+de procesamiento aumenta generalmente con el número y la resolución de
+las pantallas. Para reducir el uso de CPU, seleccione el modo de un solo
+monitor en Studio o configure `monitors = "active"`. Si no se puede abrir
+una pantalla, las demás ventanas siguen activas y se reintenta la pantalla
+ausente en la próxima comprobación. Si no queda ninguna ventana a pantalla
+completa, la sesión termina con un error.
+
 ## Actualización y desinstalación
 
 Cierre Studio por completo antes de actualizar o desinstalar. Repita el

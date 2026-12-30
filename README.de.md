@@ -47,6 +47,16 @@ Anschließend Studio im Anwendungsmenü öffnen oder
 `~/.local/bin/matrix-studio` ausführen. In der Studio-Kachel die Sprache wählen;
 sie wird nach vollständigem Neustart übernommen.
 
+## Mehrmonitorbetrieb
+
+Jeder Bildschirm hat seine eigene CPU-gerenderte Oberfläche. Die Rechenlast
+steigt daher in der Regel mit Anzahl und Auflösung der Monitore. Für geringere
+CPU-Auslastung im Studio den Einzelmonitormodus wählen oder
+`monitors = "active"` einstellen. Schlägt das Öffnen eines einzelnen Monitors
+fehl, laufen die übrigen Fenster weiter. Der fehlende Monitor wird beim
+nächsten Erkennungszyklus erneut versucht. Bleibt kein Vollbildfenster übrig,
+endet die Sitzung mit einer Fehlermeldung.
+
 ## Updates und Deinstallation
 
 Vor einem Update oder einer Deinstallation Studio vollständig beenden.

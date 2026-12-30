@@ -75,7 +75,14 @@ Additional instructions, migration guidance and recovery details:
 
 Launch **Matrix Screensaver Studio** from the application menu or run
 `~/.local/bin/matrix-studio`. Select **Studio → Language** to change the language.
-Save a draft to activate its configuration. The optional tray icon provides
+Save a draft to activate its configuration. Each monitor has its own CPU-rendered
+surface; rendering load generally increases with the number and resolution of
+displays. Select the active monitor in Studio (or set `monitors = "active"`)
+for lower CPU usage. If an individual display cannot be opened, working windows
+remain active and the missing display is retried at the next monitor check.
+If no fullscreen window remains, the session exits with an error.
+
+The optional tray icon provides
 access to quick start, profiles and the service.
 
 Fresh installs start and enable the idle service; Studio autostart is off by
